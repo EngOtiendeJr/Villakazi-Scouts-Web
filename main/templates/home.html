@@ -1,0 +1,1371 @@
+{% extends "index.html" %} {% block title %} Home {% endblock %} {% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/home.css' %}" rel="stylesheet" />
+{% endblock %}
+ {% block content %}
+<div class="home-scroll-progress" role="progressbar" aria-label="Page reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <span class="home-scroll-progress__bar"></span>
+</div>
+<!-- Carousel Start -->
+<div class="container-fluid p-0 my-6 mt-0 wow fadeIn" data-wow-delay="0.1s">
+  <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          class="w-100"
+          src="{% static 'img/hero-1.jpg' %}"
+          alt="Villakazi Rover Crew" />
+
+        <div class="carousel-caption">
+          <div class="text-start">
+
+            <h1 class="display-2 text-light">
+              Service and Progress
+            </h1>
+
+            <h6 class="text-light mb-5">
+              Join Villakazi Rover Crew and be part of a journey that
+              empowers young people to make a positive impact in their
+              communities.
+            </h6>
+
+            <div class="home-hero-highlights" aria-label="Villakazi Rover Crew activities">
+              <span><i class="fas fa-hands-helping" aria-hidden="true"></i> Community service</span>
+              <span><i class="fas fa-compass" aria-hidden="true"></i> Outdoor adventure</span>
+              <span><i class="fas fa-users" aria-hidden="true"></i> Youth leadership</span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Carousel End -->
+
+<!-- About Start -->
+
+<div class="container-fluid py-6" id="home-about">
+  <div class="container">
+
+<div
+  class="row g-0 align-items-stretch"
+  style="
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.08),
+      0 5px 15px rgba(0, 0, 0, 0.04);
+    position: relative;
+  "
+>
+
+  <!-- Premium top accent -->
+  <div
+    style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--bs-primary);
+      z-index: 5;
+    "
+  ></div>
+
+  <!-- Image -->
+  <div
+    class="col-lg-6 wow fadeInUp"
+    data-wow-delay="0.1s"
+  >
+    <div
+      class="position-relative overflow-hidden h-100 home-inline-004"
+      style="
+        min-height: 520px;
+        padding: 30px 0 0 30px;
+      "
+    >
+      <img
+        class="position-absolute w-100 h-100 home-inline-005"
+        src="{% static 'img/about-us.jpg' %}"
+        alt="Villakazi Rover Crew members"
+        style="
+          object-fit: cover;
+          border-radius: 14px 0 0 14px;
+          box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+        "/>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div
+    class="col-lg-6 wow fadeInUp"
+    data-wow-delay="0.5s"
+  >
+    <div
+      class="h-100 d-flex flex-column justify-content-center"
+      style="
+        padding: 65px 60px 65px 50px;
+      "
+    >
+
+      <h6
+        class="text-primary text-uppercase mb-2"
+        style="
+          font-weight: 700;
+          letter-spacing: 2px;
+        "
+      >
+        About Us
+      </h6>
+
+      <h1
+        class="display-6 mb-4"
+        style="
+          font-weight: 700;
+          line-height: 1.2;
+        "
+      >
+        Who Are We?
+      </h1>
+
+      <p>
+       Villakazi Rover Crew is a youth-led Scout group,
+       focused on service, leadership, and personal growth. 
+       Through Scouting, we learn by doing, serve our communities,
+        and build skills for life.
+
+      </p>
+
+      <p>
+       Established on 15 November 2015, Villakazi Rover 
+       Crew marked a new chapter for Rover Scouting in 
+       Kasarani, Nairobi. Founded by Scout Bobo, Scout 
+       Edward Munyui, and Scout Silvester Mwangi, the Crew 
+       was registered under
+        <a
+          href="https://kenyascouts.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Kenya Scouts Association
+        </a>. 
+       and has remained an active part of the Scouting movement to date. 
+       Its name, inspired by Vilakazi Street in South Africa, 
+       reflects its commitment to service, leadership, personal 
+       development, and community development.
+      </p>
+      <p class="mb-4">
+       Today, Villakazi is home to 
+       many Scouts and continues to transform 
+       lives by nurturing self-reliant, responsible, 
+       and empowered young people. Through service, 
+       dedication, progress, and local and international 
+       partnerships, Villakazi continues to make a meaningful 
+       impact in the Kasarani community and beyond.
+      </p>
+
+      <p class="mb-4">
+        
+      </p>
+
+      <div class="row g-4 mt-2">
+        <div class="col-sm-6">
+          <a
+            class="btn btn-primary py-3 px-5"
+            href="{% url 'about' %}"
+          >
+            Read More
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+  </div>
+</div>
+<!-- About End -->
+
+
+<!-- Team Start -->
+<div class="container-fluid py-6">
+  <div class="container">
+    <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s">
+      <h6 class="text-primary text-uppercase mb-2">Our Team</h6>
+      <h1 class="display-6 mb-4">Meet Our Leaders</h1>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      {% for leader in crew_leaders %}
+      <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+        <article class="team-card">
+          <div class="team-image">
+            {% if leader.image %}
+            <img src="{{ leader.image.url }}" alt="{{ leader.name }}">
+            {% else %}
+            <div class="bg-light text-primary d-flex align-items-center justify-content-center leader-placeholder">
+              <i class="fas fa-user fa-4x" aria-hidden="true"></i>
+            </div>
+            {% endif %}
+          </div>
+          <div class="team-info">
+            <h5>{{ leader.name }}</h5>
+            <span>{{ leader.position }}</span>
+            <div class="leader-contact mt-3">
+              {% if leader.email %}<a href="mailto:{{ leader.email }}"><i class="fas fa-envelope" aria-hidden="true"></i><span>{{ leader.email }}</span></a>{% endif %}
+              {% if leader.phone %}<a href="tel:{{ leader.phone }}"><i class="fas fa-phone-alt" aria-hidden="true"></i><span>{{ leader.phone }}</span></a>{% endif %}
+            </div>
+            {% if leader.facebook_url or leader.instagram_url or leader.tiktok_url %}
+            <nav class="leader-social-links mt-3" aria-label="{{ leader.name }} social media">
+              {% if leader.facebook_url %}<a href="{{ leader.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ leader.name }} on Facebook" title="Facebook"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>{% endif %}
+              {% if leader.instagram_url %}<a href="{{ leader.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ leader.name }} on Instagram" title="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>{% endif %}
+              {% if leader.tiktok_url %}<a href="{{ leader.tiktok_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ leader.name }} on TikTok" title="TikTok"><i class="fab fa-tiktok" aria-hidden="true"></i></a>{% endif %}
+            </nav>
+            {% endif %}
+          </div>
+        </article>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="text-muted mb-0">Crew leaders will be listed here.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<!-- Team End -->
+
+
+
+<!-- Testimonial Start -->
+<div class="container-fluid py-6">
+  <div class="container">
+
+    <div
+      class="text-center mx-auto mb-5 wow fadeInUp home-inline-010"
+      data-wow-delay="0.1s"
+     
+    >
+      <h6 class="text-primary text-uppercase mb-2">
+        Testimonials
+      </h6>
+
+      <h1 class="display-6 mb-4">
+        What Scouts Say!
+      </h1>
+    </div>
+
+    <!--
+      Recommended dimensions for testimonial images: 150x150 px.
+    -->
+
+    <div class="row justify-content-center">
+      <div class="col-lg-9 wow fadeInUp" data-wow-delay="0.1s">
+
+        <div class="owl-carousel testimonial-carousel">
+
+          <!-- Jane Njoki -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/Jane-Njoki.jpeg' %}"
+                alt="Jane Njoki"/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "Scouting has been a transformative 
+              experience for my child. I am proud of the person 
+              they have become through Villakazi, and I highly recommend 
+              the crew for its positive impact on young people."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Jane Njoki
+            </h5>
+
+            <span class="text-primary">
+              Villakazi Parent
+            </span>
+
+          </div>
+           <!-- Josephine Njoki -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/njoki.jpg' %}"
+                alt="Josephine Njoki"/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "Villakazi taught me real leadership, I learned to lead by
+              serving others and to plan events that make a difference in
+              our community."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Josephine Njoki
+            </h5>
+
+            <span class="text-primary">
+              Secretary
+            </span>
+
+          </div>
+           <!-- Beryl Otiende -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/Beryl-Otiende.jpeg' %}"
+                alt="Beryl Otiende"/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "Villakazi has helped 
+              shape young people into responsible, 
+              disciplined, and independent individuals. 
+              As a proud parent, I recommend Villakazi Rover 
+              Crew for its commitment to leadership, service, and 
+              personal growth."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Beryl Otiende
+            </h5>
+
+            <span class="text-primary">
+              Villakazi Parent
+            </span>
+
+          </div>
+
+          <!-- Sherline Namarome -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/sherline.jpeg' %}"
+                alt="Sherline Namarome"/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "Villakazi has helped me develop my leadership skills and
+              taught me the importance of teamwork. I have learned to
+              communicate effectively, delegate tasks, and motivate others
+              to achieve our goals."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Sherline Namarome
+            </h5>
+
+            <span class="text-primary">
+              Member
+            </span>
+
+          </div>
+
+          <!-- Emmah Mbithe -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/emmah.jpeg' %}"
+                alt="Emmah Mbithe"/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "Being part of Villakazi has helped me through shared
+              responsibility, social connection, and emotional regulation."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Emmah Mbithe
+            </h5>
+
+            <span class="text-primary">
+              Patrol Leader
+            </span>
+
+          </div>
+
+          <!-- Clincy Grace -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/clincy.jpeg' %}"
+                alt="Clincy Grace"/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "Being part of the Crew gave me confidence to try new skills
+              and to work with others — the skills I learned are useful
+              every day."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Clincy Grace
+            </h5>
+
+            <span class="text-primary">
+              Rovermate I
+            </span>
+
+          </div>
+
+          <!-- -->
+          <div class="testimonial-item text-center">
+
+            <div class="position-relative mb-5 testimonial-image">
+
+              <img
+                class="img-fluid rounded-circle mx-auto"
+                src="{% static 'img/testimonials/image-2.jpg' %}"
+                alt="Mary A."/>
+
+              <div
+                class="position-absolute top-100 start-50 translate-middle d-flex align-items-center justify-content-center bg-white rounded-circle shadow-sm testimonial-quote"
+              >
+                <i class="fa fa-quote-left fa-2x text-primary"></i>
+              </div>
+
+            </div>
+
+            <p class="fs-5 lh-lg px-3">
+              "I appreciate how Villakazi balances adventure with service —
+              it shaped my character and gave me friends for life."
+            </p>
+
+            <hr class="w-25 mx-auto" />
+
+            <h5 class="mb-1">
+              Mary A.
+            </h5>
+
+            <span class="text-primary">
+              Volunteer Leader
+            </span>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- Testimonial End -->
+
+
+<!-- Our Journey Continues Start -->
+<div class="container-fluid py-6">
+  <div class="container">
+
+    <div
+      class="row align-items-center g-5 wow fadeInUp"
+      data-wow-delay="0.1s"
+    >
+
+      <!-- Image -->
+      <div class="col-lg-5">
+        <div class="home-inline-011"
+         
+        >
+          <img
+            src="{% static 'img/Journey/journey-continues.jpeg' %}"
+            alt="Villakazi Rover Crew members" class="home-inline-012"/>
+        </div>
+      </div>
+
+
+      <!-- Content -->
+      <div class="col-lg-7">
+
+        <h6
+          class="text-primary text-uppercase mb-2 home-inline-013"
+         
+        >
+          Looking Ahead
+        </h6>
+
+        <h2
+          class="display-6 mb-4 home-inline-014"
+         
+        >
+          Our Journey Continues
+        </h2>
+
+        <p class="home-inline-015"
+         
+        >
+          Since 2015, Villakazi Rover Crew 
+          has grown through <strong>service, fellowship, 
+          leadership, and shared experiences</strong>. 
+          Every challenge and achievement adds to our journey, building a lasting legacy of 
+          <strong>Service and Progress</strong>.
+        </p>
+
+        <p class="home-inline-016"
+         
+        >
+          As we look ahead, we remain
+           committed to strengthening fellowship, 
+           nurturing young leaders, embracing practical 
+           learning, and serving our communities - creating opportunities 
+           that inspire every Rover to <strong>learn, lead, serve, grow, 
+           and make a lasting difference.</strong>
+
+        </p>
+
+        <!-- Highlights -->
+        <div class="home-inline-017"
+         
+        >
+
+          <span class="home-inline-018"
+           
+          >
+            Service
+          </span>
+
+          <span class="home-inline-019"
+           
+          >
+            Leadership
+          </span>
+
+          <span class="home-inline-020"
+           
+          >
+            Fellowship
+          </span>
+
+          <span class="home-inline-021"
+           
+          >
+            Learning
+          </span>
+
+          <span class="home-inline-022"
+           
+          >
+            Adventure
+          </span>
+
+        </div>
+
+        <div class="home-inline-023"
+         
+        >
+          <p class="home-inline-024"
+           
+          >
+            <strong>“Service and Progress”</strong>
+             — honouring the spirit of Scouting, 
+             inspiring purposeful action, and 
+             building a stronger future together.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!-- Our Journey Continues End -->
+
+
+<!-- Stay Connected Start -->
+<div class="container-fluid py-6">
+  <div class="container">
+
+    <div
+      class="text-center wow fadeInUp home-inline-025"
+      data-wow-delay="0.1s"
+     
+    >
+
+      <h6
+        class="text-primary text-uppercase mb-2 home-inline-026"
+       
+      >
+        Stay Connected
+      </h6>
+
+      <h2
+        class="display-6 mb-3 home-inline-027"
+       
+      >
+        Follow the Villakazi Journey
+      </h2>
+
+      <p class="home-inline-028"
+       
+      >
+        Keep up with our activities, events, community initiatives,
+        opportunities, and stories from the Villakazi Rover Crew.
+      </p>
+
+      <div class="home-inline-029"
+       
+      >
+
+        <!-- Facebook -->
+        <a
+          href="https://www.facebook.com/villakaziscouts"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook" class="home-inline-030"
+         
+        >
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/villakazi_rover_scout?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram" class="home-inline-031"
+         
+        >
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <!-- TikTok -->
+        <a
+          href="https://www.tiktok.com/@villakaziscouts?is_from_webapp=1&sender_device=pc"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="TikTok" class="home-inline-032"
+         
+        >
+          <i class="fab fa-tiktok"></i>
+        </a>
+        <!-- YouTube -->
+        <a
+          href="https://www.youtube.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube" class="home-inline-032"
+         
+        >
+          <i class="fab fa-youtube"></i>
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>
+<!-- Stay Connected End -->
+
+ <!-- Request to Join -->
+<section class="home-join-section container-fluid py-6" id="join">
+  <div class="container">
+    <div class="home-join-panel bg-primary text-center p-5">
+      <div class="home-join-heading">
+        <div class="home-join-icon" aria-hidden="true"><i class="fa fa-users"></i></div>
+        <h2 class="home-join-title">Request to Join</h2>
+        <p class="home-join-intro">Become part of Villakazi Rover Crew and contribute to <strong>Service and Progress.</strong></p>
+      </div>
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <input type="text" name="name" class="form-control border-0 home-join-control" id="gname" placeholder="Name" required>
+              <label for="gname">Full Name</label>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <input type="email" name="email" class="form-control border-0 home-join-control" id="gmail" placeholder="Email" required>
+              <label for="gmail">Email Address</label>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-floating">
+              <input type="tel" name="contact" class="form-control border-0 home-join-control" id="cage" placeholder="Contact" required>
+              <label for="cage">Phone / Contact</label>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="form-floating">
+              <textarea class="form-control border-0 home-join-control home-join-message" name="motivation" placeholder="Leave a message here" id="message"></textarea>
+              <label for="message">Motivation (Optional)</label>
+            </div>
+          </div>
+          <div class="col-12 home-join-actions">
+            <button class="btn btn-dark w-100 py-3 home-join-button" type="submit"><i class="fa fa-paper-plane me-2" aria-hidden="true"></i>Submit Request</button>
+            <div class="home-join-divider">or</div>
+            <a class="btn btn-light w-100 py-3 home-join-contact-link" href="{% url 'contact' %}"><i class="fa fa-phone me-2" aria-hidden="true"></i>Contact JSL</a>
+          </div>
+        </div>
+      </form>
+
+      <section class="home-join-next" aria-labelledby="home-join-next-title">
+        <h3 class="home-join-next-title" id="home-join-next-title"><i class="fa fa-info-circle me-2" aria-hidden="true"></i>What Happens Next?</h3>
+        <div class="home-join-step"><i class="fa fa-check-circle" aria-hidden="true"></i><span>Your request will be received and reviewed by the relevant Jasiri Scout Leader.</span></div>
+        <div class="home-join-step"><i class="fa fa-comments" aria-hidden="true"></i><span>You may be contacted for further information or clarification.</span></div>
+        <div class="home-join-step"><i class="fa fa-users" aria-hidden="true"></i><span>Successful applicants will receive further guidance on joining Villakazi Rover Crew.</span></div>
+      </section>
+      <p class="home-join-footnote">Villakazi Rover Crew <span aria-hidden="true">•</span> Service and Progress</p>
+    </div>
+  </div>
+</section>
+
+<!-- Support Our Work Start -->
+
+<div class="container-fluid py-6" id="support-work">
+  <div class="container">
+
+<div
+  class="position-relative overflow-hidden"
+  style="
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.08),
+      0 5px 15px rgba(0, 0, 0, 0.04);
+  "
+>
+
+  <!-- Top Accent -->
+  <div
+    style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--bs-primary);
+      z-index: 3;
+    "
+  ></div>
+
+  <div class="row g-0 align-items-stretch">
+
+    <!-- Image -->
+    <div class="col-lg-5">
+      <div
+        class="position-relative h-100"
+        style="
+          min-height: 420px;
+          overflow: hidden;
+        "
+      >
+
+        <img
+          src="{% static 'img/support.jpg' %}"
+          alt="Support Villakazi Scouts"
+          style="
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+          "/>
+
+        <!-- Image Overlay -->
+        <div
+          style="
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+              to right,
+              rgba(0,0,0,0.05),
+              rgba(0,0,0,0.25)
+            );
+          "
+        ></div>
+
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="col-lg-7">
+
+      <div
+        class="h-100 d-flex flex-column justify-content-center"
+        style="
+          padding: 60px;
+        "
+      >
+
+        <h6
+          class="text-primary text-uppercase mb-2"
+          style="
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 2px;
+          "
+        >
+          Support Our Work
+        </h6>
+
+        <h2
+          class="display-6 mb-4"
+          style="
+            font-weight: 700;
+            line-height: 1.2;
+          "
+        >
+          Help Us Create a Better Community
+        </h2>
+
+        <p
+          style="
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+          "
+        >
+         Your support fuels a generation of young people to
+        learn, serve, lead, and grow creating opportunities, 
+        strengthening communities, and inspiring lasting change.
+        Together, we can equip Scouts with the skills, confidence, 
+        and values to make a difference.Every contribution helps 
+        turn service into action and dreams into impact.
+ 
+        </p>
+
+        <p
+          style="
+            color: #555;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+          "
+        >
+          Whether through financial support, resources, 
+          skills, or partnership, every contribution 
+          helps us turn vision into action, empower young 
+          people, strengthen communities, and create lasting 
+          impact through service.
+        </p>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-wrap gap-3">
+
+          <a
+            href="mailto:hello@villakaziscouts.org?subject=Donation%20enquiry"
+            class="btn btn-primary py-3 px-5"
+            style="
+              border-radius: 5px;
+              font-weight: 600;
+              transition: all 0.3s ease;
+            "
+          >
+            Donate Now
+          </a>
+
+          <a
+            href="mailto:hello@villakaziscouts.org?subject=Partnership%20enquiry"
+            class="btn btn-outline-primary py-3 px-5"
+            style="
+              border-radius: 5px;
+              font-weight: 600;
+              transition: all 0.3s ease;
+            "
+          >
+            Partner With Us
+          </a>
+
+        </div>
+
+        <!-- Small Trust Message -->
+        <div
+          class="d-flex align-items-center mt-4"
+          style="
+            color: #777;
+            font-size: 14px;
+          "
+        >
+          <i
+            class="fas fa-hands-helping me-2 text-primary"
+          ></i>
+
+          <span>
+            Together, we can turn service into lasting impact.
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+</div>
+</div>
+<!-- Support Our Work End -->
+
+
+ <!-- Our Partners Start -->
+
+<div class="container-fluid py-5" id="our-partners">
+  <div class="container">
+<div
+  class="position-relative overflow-hidden"
+  style="
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 18px;
+    box-shadow:
+      0 15px 40px rgba(0, 0, 0, 0.06),
+      0 5px 15px rgba(0, 0, 0, 0.03);
+    padding: 35px 0;
+  "
+>
+
+  <!-- Top Accent -->
+  <div
+    style="
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--bs-primary);
+    "
+  ></div>
+
+  <!-- Heading -->
+  <div class="text-center mb-4">
+
+    <h6
+      class="text-primary text-uppercase mb-2"
+      style="
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      "
+    >
+      Our Partners
+    </h6>
+
+    <h3
+      class="mb-2"
+      style="
+        font-weight: 700;
+      "
+    >
+      Working Together for Greater Impact
+    </h3>
+
+    <p
+      class="mb-0"
+      style="
+        color: #777;
+        font-size: 14px;
+      "
+    >
+      Building stronger communities through collaboration.
+    </p>
+
+  </div>
+
+  <!-- Scrolling Area -->
+  <div
+    style="
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    "
+  >
+
+    <div
+      class="partners-track"
+      style="
+        display: flex;
+        width: max-content;
+        align-items: center;
+        animation: partnersScroll 28s linear infinite;
+      "
+    >
+
+      <!-- Logo Set 1 -->
+      <div
+        class="d-flex align-items-start"
+        style="
+          gap: 75px;
+          padding-right: 75px;
+        "
+      >
+
+        <!-- Apfel Junkies -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/Apfel-Junkies.jpg' %}"
+            alt="Apfel Junkies"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            Apfel Junkies
+          </div>
+        </div>
+
+        <!-- Adjuvantis Stiftung -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/AS.jpg' %}"
+            alt="Adjuvantis Stiftung"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            Adjuvantis Stiftung
+          </div>
+        </div>
+
+        <!-- Kings Kids Village -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/Kings-kids.jpg' %}"
+            alt="Kings Kids Village"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            Kings Kids Village
+          </div>
+        </div>
+
+        <!-- Noweza Organisation -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/Noweza-org.jpg' %}"
+            alt="Noweza Organisation"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            Noweza Organisation
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- Logo Set 2 -->
+      <div
+        class="d-flex align-items-start"
+        style="
+          gap: 75px;
+          padding-right: 75px;
+        "
+      >
+
+        <!-- DPSG stamm falke -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/stamm falke.jpg' %}"
+            alt="DPSG stamm falke"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            DPSG stamm falke
+          </div>
+        </div>
+
+        <!-- ubunifu Hub -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/ubunifu.jpg' %}"
+            alt="ubunifu Hub"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            ubunifu Hub
+          </div>
+        </div>
+
+        <!-- Kenya Scouts Association (KSA) -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/KSA.jpg' %}"
+            alt="Kenya Scouts Association (KSA)"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            Kenya Scouts Association (KSA)
+          </div>
+        </div>
+
+        <!-- Setiq Solution -->
+        <div
+          class="text-center"
+          style="
+            width: 130px;
+            flex-shrink: 0;
+          "
+        >
+          <img
+            src="{% static 'img/partners/setiq-solutions.jpg' %}"
+            alt="Setiq Solution"
+            style="
+              width: 75px;
+              height: 60px;
+              object-fit: contain;
+              margin-bottom: 10px;
+            "/>
+
+          <div
+            style="
+              font-size: 13px;
+              font-weight: 600;
+              color: #555;
+              line-height: 1.4;
+            "
+          >
+            Setiq Solutions LTD
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Animation -->
+  <style>
+    @keyframes partnersScroll {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(-50%);
+      }
+    }
+
+    .partners-track:hover {
+      animation-play-state: paused;
+    }
+
+    @media (max-width: 768px) {
+      .partners-track {
+        animation-duration: 20s !important;
+      }
+    }
+  </style>
+
+</div>
+
+  </div>
+</div>
+<!-- Our Partners End -->
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/home.js' %}" defer></script>
+{% endblock %}

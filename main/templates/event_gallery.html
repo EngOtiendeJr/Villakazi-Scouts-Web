@@ -1,0 +1,62 @@
+{% extends "index.html" %}
+{% block title %}{{ event.title }} | Event Details{% endblock %}
+{% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/event_gallery.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<section class="container-fluid py-6 vk-event-detail-page">
+    <div class="container">
+        <header class="vk-event-detail-header text-center mx-auto mb-5">
+            <p class="text-primary text-uppercase fw-bold mb-2">Villakazi Rover Crew Event</p>
+            <h1 class="display-6 mb-3">{{ event.title }}</h1>
+            <div class="vk-event-detail-meta justify-content-center">
+                {% if event.date %}
+                <span><i class="fa fa-calendar-alt" aria-hidden="true"></i><time datetime="{{ event.date|date:'Y-m-d' }}">{{ event.date|date:"F j, Y" }}</time>{% if event.end_date %} – <time datetime="{{ event.end_date|date:'Y-m-d' }}">{{ event.end_date|date:"F j, Y" }}</time>{% endif %}</span>
+                {% endif %}
+                {% if event.location %}
+                <span><i class="fa fa-map-marker-alt" aria-hidden="true"></i>{{ event.location }}</span>
+                {% endif %}
+            </div>
+        </header>
+
+        <article class="vk-event-detail-card">
+            {% if event.image %}
+            <img class="vk-event-cover" src="{{ event.image.url }}" alt="Photo for {{ event.title }}" />
+            {% endif %}
+            <div class="vk-event-description">
+                <h2>About this event</h2>
+                {% if event.description %}<div>{{ event.description|linebreaks }}</div>{% else %}<p class="vk-event-description-empty">More event information will be shared soon.</p>{% endif %}
+            </div>
+        </article>
+
+        <section class="vk-event-gallery-section" aria-labelledby="event-gallery-heading">
+            <div class="vk-event-gallery-heading">
+                <div>
+                    <p class="text-primary text-uppercase fw-bold mb-2">Memories</p>
+                    <h2 id="event-gallery-heading">Event Gallery</h2>
+                </div>
+            </div>
+            {% if gallery_images %}
+            <div class="row g-4">
+                {% for image in gallery_images %}
+                <div class="col-lg-4 col-md-6">
+                    <figure class="vk-event-gallery-item">
+                        <img src="{{ image.image.url }}" alt="{{ image.caption|default:event.title }}"/>
+                        {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+                    </figure>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="vk-event-gallery-empty">There are no additional gallery photos for this event yet.</p>
+            {% endif %}
+        </section>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'events' %}" class="btn btn-primary">Back to all events</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,1398 @@
+{% extends "index.html" %}
+{% block title %} Gallery {% endblock %}
+{% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/patrols.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+
+
+<!-- Gallery Hero Start -->
+<div id="galleryHero"
+     class="carousel slide carousel-fade">
+
+    <div class="carousel-inner">
+        <div class="carousel-item active vk-inline-patrols-138"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center vk-inline-patrols-134"
+         >
+
+        <div class="container">
+
+            <div class="col-lg-7 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <span class="text-white fw-bold vk-inline-patrols-133"
+                      >
+                    Villakazi Rover Crew
+                </span>
+
+                <h1 class="display-3 fw-bold text-white mt-3 mb-3">
+                    Our Gallery
+                </h1>
+
+                <p class="text-white mb-4 vk-inline-patrols-132"
+                   >
+                    Explore the moments, adventures, service,
+                    friendships and experiences that make the
+                    Villakazi journey memorable.
+                </p>
+
+                <a href="{% url 'home' %}"
+                   class="btn btn-light px-4 py-3 vk-inline-patrols-131"
+                   >
+                    <i class="fas fa-images me-2"></i>
+                    Explore Our Memories
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- Gallery Hero End -->
+
+<!-- Featured Moments Start -->
+<div class="container-fluid py-6" id="featured-moments">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="text-center mx-auto mb-5 wow fadeInUp vk-inline-patrols-130"
+             data-wow-delay="0.1s"
+             >
+
+            <h6 class="text-primary text-uppercase mb-2">
+                Featured Moments
+            </h6>
+
+            <h2 class="display-6 fw-bold mb-3">
+                Stories Worth Remembering
+            </h2>
+
+            <p class="text-muted mb-0">
+                A glimpse into the experiences, adventures, service and
+                friendships that continue to shape the Villakazi journey.
+            </p>
+
+        </div>
+
+
+        <!-- Featured Gallery -->
+        <div class="row g-3 align-items-stretch">
+
+            <!-- Main Photo -->
+            <div class="col-lg-7 wow fadeInLeft"
+                 data-wow-delay="0.2s">
+
+                <a href="{% static 'img/Journey/gallery-1.jpg' %}"
+                   target="_blank"
+                    class="vk-inline-patrols-129">
+
+                    <div  class="vk-inline-patrols-128">
+
+                        <div  class="vk-inline-patrols-127"></div>
+
+                        <div  class="vk-inline-patrols-126">
+                            <span class="badge bg-primary mb-2">
+                                Featured
+                            </span>
+
+                            <h3 class="text-white fw-bold mb-2">
+                                Moments of Adventure
+                            </h3>
+
+                            <p class="text-white mb-0 vk-inline-patrols-125"
+                               >
+                                Every journey creates memories that
+                                become part of our story.
+                            </p>
+                        </div>
+
+                    </div>
+                </a>
+            </div>
+
+
+            <!-- Supporting Photos -->
+            <div class="col-lg-5">
+
+                <div class="row g-3 h-100">
+
+                    <!-- Photo 2 -->
+                    <div class="col-6 wow fadeInUp"
+                         data-wow-delay="0.2s">
+
+                        <a href="{% static 'img/Journey/gallery-2.jpg' %}"
+                           target="_blank">
+
+                            <div  class="vk-inline-patrols-124"></div>
+
+                        </a>
+                    </div>
+
+
+                    <!-- Photo 3 -->
+                    <div class="col-6 wow fadeInUp"
+                         data-wow-delay="0.3s">
+
+                        <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                           target="_blank">
+
+                            <div  class="vk-inline-patrols-123"></div>
+
+                        </a>
+                    </div>
+
+
+                    <!-- Photo 4 -->
+                    <div class="col-12 wow fadeInUp"
+                         data-wow-delay="0.4s">
+
+                        <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                           target="_blank">
+
+                            <div  class="vk-inline-patrols-122">
+
+                                <div  class="vk-inline-patrols-121">
+                                    <i class="fas fa-camera me-2"></i>
+                                    Explore More Moments
+                                </div>
+
+                            </div>
+
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Featured Moments End -->
+
+
+<!-- Gallery Categories Start -->
+<div class="container-fluid py-6" id="gallery-categories">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="text-center mx-auto mb-5 wow fadeInUp vk-inline-patrols-120"
+             data-wow-delay="0.1s"
+             >
+
+            <h6 class="text-primary text-uppercase mb-2">
+                Explore Our Gallery
+            </h6>
+
+            <h2 class="display-6 fw-bold mb-3">
+                Moments Across the Villakazi Journey
+            </h2>
+
+            <p class="text-muted mb-0">
+                Discover photographs that capture our adventures,
+                training, service, camps, events and the friendships
+                built along the way.
+            </p>
+
+        </div>
+
+        <!-- Category Navigation -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 wow fadeInUp"
+             data-wow-delay="0.2s">
+
+            <a href="#adventures"
+               class="btn btn-primary px-4 py-2 vk-inline-patrols-119"
+               >
+                <i class="fas fa-mountain me-2"></i>
+                Adventures
+            </a>
+
+            <a href="#service"
+               class="btn btn-outline-primary px-4 py-2 vk-inline-patrols-118"
+               >
+                <i class="fas fa-hands-helping me-2"></i>
+                Service
+            </a>
+
+            <a href="#training"
+               class="btn btn-outline-primary px-4 py-2 vk-inline-patrols-117"
+               >
+                <i class="fas fa-graduation-cap me-2"></i>
+                Training
+            </a>
+
+            <a href="#camps-events"
+               class="btn btn-outline-primary px-4 py-2 vk-inline-patrols-116"
+               >
+                <i class="fas fa-campground me-2"></i>
+                Camps & Events
+            </a>
+
+        </div>
+
+        <!-- Category Showcase -->
+        <div class="row g-4">
+
+            <!-- Adventures -->
+            <div class="col-lg-6 wow fadeInLeft"
+                 data-wow-delay="0.2s"
+                 id="adventures">
+
+                <a href="{% static 'img/Journey/gallery-1.jpg' %}"
+                   target="_blank"
+                    class="vk-inline-patrols-115">
+
+                    <div  class="vk-inline-patrols-114">
+
+                        <div  class="vk-inline-patrols-113">
+
+                            <span class="badge bg-primary mb-2">
+                                Adventures
+                            </span>
+
+                            <h3 class="text-white fw-bold mb-2">
+                                Exploring Beyond the Ordinary
+                            </h3>
+
+                            <p class="text-white mb-0 vk-inline-patrols-112"
+                               >
+                                Hiking, outdoor activities and experiences
+                                that challenge us to discover, learn and grow.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Service -->
+            <div class="col-lg-6 wow fadeInRight"
+                 data-wow-delay="0.3s"
+                 id="service">
+
+                <a href="{% static 'img/Journey/gallery-2.jpg' %}"
+                   target="_blank"
+                    class="vk-inline-patrols-111">
+
+                    <div  class="vk-inline-patrols-110">
+
+                        <div  class="vk-inline-patrols-109">
+
+                            <span class="badge bg-success mb-2">
+                                Community Service
+                            </span>
+
+                            <h3 class="text-white fw-bold mb-2">
+                                Service Before Self
+                            </h3>
+
+                            <p class="text-white mb-0 vk-inline-patrols-108"
+                               >
+                                Moments of service, community engagement
+                                and making a meaningful difference.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Training -->
+            <div class="col-lg-6 wow fadeInLeft"
+                 data-wow-delay="0.4s"
+                 id="training">
+
+                <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                   target="_blank"
+                    class="vk-inline-patrols-107">
+
+                    <div  class="vk-inline-patrols-106">
+
+                        <div  class="vk-inline-patrols-105">
+
+                            <span class="badge bg-warning text-dark mb-2">
+                                Training
+                            </span>
+
+                            <h3 class="text-white fw-bold mb-2">
+                                Learning Through Experience
+                            </h3>
+
+                            <p class="text-white mb-0 vk-inline-patrols-104"
+                               >
+                                Skills development, leadership training,
+                                teamwork and practical learning.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Camps & Events -->
+            <div class="col-lg-6 wow fadeInRight"
+                 data-wow-delay="0.5s"
+                 id="camps-events">
+
+                <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                   target="_blank"
+                    class="vk-inline-patrols-103">
+
+                    <div  class="vk-inline-patrols-102">
+
+                        <div  class="vk-inline-patrols-101">
+
+                            <span class="badge bg-info mb-2">
+                                Camps & Events
+                            </span>
+
+                            <h3 class="text-white fw-bold mb-2">
+                                Together, We Create Memories
+                            </h3>
+
+                            <p class="text-white mb-0 vk-inline-patrols-100"
+                               >
+                                Camps, celebrations, gatherings and
+                                unforgettable moments shared as a crew.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Gallery Categories End -->
+
+
+<!-- Moments in Motion Start -->
+<div class="container-fluid py-6 vk-inline-patrols-99"
+     id="moments-in-motion"
+     >
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="row align-items-end mb-5">
+
+            <div class="col-lg-8 wow fadeInUp"
+                 data-wow-delay="0.1s">
+
+                <div class="d-flex align-items-center mb-3">
+                    <span  class="vk-inline-patrols-98"></span>
+
+                    <span class="text-primary fw-bold text-uppercase vk-inline-patrols-97"
+                          >
+                        Moments in Motion
+                    </span>
+                </div>
+
+                <h2 class="display-5 fw-bold text-white mb-3">
+                    Experience the Villakazi Journey
+                </h2>
+
+                <p class="mb-0 vk-inline-patrols-96"
+                   >
+                    Beyond still photographs, every moment carries movement,
+                    emotion and a story. Explore the experiences that bring
+                    our Rover journey to life.
+                </p>
+
+            </div>
+
+            <!-- Live Indicator -->
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="d-inline-flex align-items-center px-3 py-2 vk-inline-patrols-95"
+                     >
+
+                    <span  class="vk-inline-patrols-94"></span>
+
+                    <span class="text-white vk-inline-patrols-93"
+                          >
+                        Explore the Moments
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Cinematic Experience -->
+        <div class="position-relative wow fadeInUp vk-inline-patrols-92"
+             data-wow-delay="0.3s"
+             >
+
+            <!-- Main Carousel -->
+            <div id="momentsCarousel"
+                 class="carousel slide carousel-fade"
+                 data-bs-ride="carousel"
+                 data-bs-interval="5000">
+
+                <div class="carousel-inner">
+
+                    <!-- Moment 1 -->
+                    <div class="carousel-item active">
+
+                        <a href="{% static 'img/Journey/gallery-1.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-91">
+
+                            <div  class="vk-inline-patrols-90">
+
+                                <!-- Content -->
+                                <div class="position-absolute vk-inline-patrols-89"
+                                     >
+
+                                    <span class="badge bg-primary px-3 py-2 mb-3 vk-inline-patrols-88"
+                                          >
+                                        ADVENTURE
+                                    </span>
+
+                                    <h3 class="display-6 fw-bold text-white mb-3">
+                                        Discover. Explore. Grow.
+                                    </h3>
+
+                                    <p class="text-white mb-0 vk-inline-patrols-87"
+                                       >
+                                        Every adventure takes us beyond
+                                        our comfort zone and creates
+                                        memories worth carrying forward.
+                                    </p>
+
+                                </div>
+
+                                <!-- Moment Number -->
+                                <div class="position-absolute text-white vk-inline-patrols-86"
+                                     >
+                                    01 / 04
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                    <!-- Moment 2 -->
+                    <div class="carousel-item">
+
+                        <a href="{% static 'img/Journey/gallery-2.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-85">
+
+                            <div  class="vk-inline-patrols-84">
+
+                                <div class="position-absolute vk-inline-patrols-83"
+                                     >
+
+                                    <span class="badge bg-success px-3 py-2 mb-3 vk-inline-patrols-82"
+                                          >
+                                        SERVICE
+                                    </span>
+
+                                    <h3 class="display-6 fw-bold text-white mb-3">
+                                        Serving Beyond Ourselves
+                                    </h3>
+
+                                    <p class="text-white mb-0 vk-inline-patrols-81"
+                                       >
+                                        The Scout spirit comes alive when
+                                        we use our time, skills and energy
+                                        to serve others.
+                                    </p>
+
+                                </div>
+
+                                <div class="position-absolute text-white vk-inline-patrols-80"
+                                     >
+                                    02 / 04
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                    <!-- Moment 3 -->
+                    <div class="carousel-item">
+
+                        <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-79">
+
+                            <div  class="vk-inline-patrols-78">
+
+                                <div class="position-absolute vk-inline-patrols-77"
+                                     >
+
+                                    <span class="badge bg-warning text-dark px-3 py-2 mb-3 vk-inline-patrols-76"
+                                          >
+                                        TRAINING
+                                    </span>
+
+                                    <h3 class="display-6 fw-bold text-white mb-3">
+                                        Learning Through Action
+                                    </h3>
+
+                                    <p class="text-white mb-0 vk-inline-patrols-75"
+                                       >
+                                        Practical experiences, teamwork and
+                                        leadership help transform knowledge
+                                        into confidence and capability.
+                                    </p>
+
+                                </div>
+
+                                <div class="position-absolute text-white vk-inline-patrols-74"
+                                     >
+                                    03 / 04
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                    <!-- Moment 4 -->
+                    <div class="carousel-item">
+
+                        <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-73">
+
+                            <div  class="vk-inline-patrols-72">
+
+                                <div class="position-absolute vk-inline-patrols-71"
+                                     >
+
+                                    <span class="badge bg-info px-3 py-2 mb-3 vk-inline-patrols-70"
+                                          >
+                                        FELLOWSHIP
+                                    </span>
+
+                                    <h3 class="display-6 fw-bold text-white mb-3">
+                                        Together We Create Memories
+                                    </h3>
+
+                                    <p class="text-white mb-0 vk-inline-patrols-69"
+                                       >
+                                        Camps, events and shared experiences
+                                        strengthen the friendships that make
+                                        the Villakazi journey special.
+                                    </p>
+
+                                </div>
+
+                                <div class="position-absolute text-white vk-inline-patrols-68"
+                                     >
+                                    04 / 04
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Previous -->
+                <button class="carousel-control-prev vk-inline-patrols-67"
+                        type="button"
+                        data-bs-target="#momentsCarousel"
+                        data-bs-slide="prev"
+                        >
+
+                    <span class="carousel-control-prev-icon"></span>
+
+                    <span class="visually-hidden">
+                        Previous
+                    </span>
+
+                </button>
+
+                <!-- Next -->
+                <button class="carousel-control-next vk-inline-patrols-66"
+                        type="button"
+                        data-bs-target="#momentsCarousel"
+                        data-bs-slide="next"
+                        >
+
+                    <span class="carousel-control-next-icon"></span>
+
+                    <span class="visually-hidden">
+                        Next
+                    </span>
+
+                </button>
+
+            </div>
+
+            <!-- Bottom Experience Bar -->
+            <div  class="vk-inline-patrols-65">
+
+                <div class="row align-items-end">
+
+                    <!-- Progress -->
+                    <div class="col-lg-4 mb-3 mb-lg-0">
+
+                        <div class="d-flex justify-content-between mb-2">
+                            <small class="text-white vk-inline-patrols-64"
+                                   >
+                                VILLAKAZI STORIES
+                            </small>
+
+                            <small class="text-white vk-inline-patrols-63"
+                                   >
+                                Auto Play
+                            </small>
+                        </div>
+
+                        <div  class="vk-inline-patrols-62">
+
+                            <div  class="vk-inline-patrols-61"></div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Thumbnail Navigation -->
+                    <div class="col-lg-8">
+
+                        <div class="d-flex justify-content-lg-end
+                                    flex-wrap gap-2">
+
+                            <!-- Thumbnail 1 -->
+                            <button type="button"
+                                    data-bs-target="#momentsCarousel"
+                                    data-bs-slide-to="0"
+                                    class="p-0 border-0 vk-inline-patrols-60"
+                                    >
+                            </button>
+
+                            <!-- Thumbnail 2 -->
+                            <button type="button"
+                                    data-bs-target="#momentsCarousel"
+                                    data-bs-slide-to="1"
+                                    class="p-0 border-0 vk-inline-patrols-59"
+                                    >
+                            </button>
+
+                            <!-- Thumbnail 3 -->
+                            <button type="button"
+                                    data-bs-target="#momentsCarousel"
+                                    data-bs-slide-to="2"
+                                    class="p-0 border-0 vk-inline-patrols-58"
+                                    >
+                            </button>
+
+                            <!-- Thumbnail 4 -->
+                            <button type="button"
+                                    data-bs-target="#momentsCarousel"
+                                    data-bs-slide-to="3"
+                                    class="p-0 border-0 vk-inline-patrols-57"
+                                    >
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Insight -->
+        <div class="row mt-4 wow fadeInUp"
+             data-wow-delay="0.4s">
+
+            <div class="col-lg-8">
+
+                <p class="mb-0 vk-inline-patrols-56"
+                   >
+                    <i class="fas fa-info-circle me-2"></i>
+                    Select a moment to explore it or open the photograph
+                    to view the full image.
+                </p>
+
+            </div>
+
+            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+
+                <a href="#featured-moments"
+                   class="text-primary fw-bold vk-inline-patrols-55"
+                   >
+
+                    <i class="fas fa-arrow-up me-2"></i>
+                    Back to Featured Moments
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Moments in Motion End -->
+
+
+<!-- Gallery Timeline Start -->
+<div class="container-fluid py-6 vk-inline-patrols-54"
+     id="gallery-timeline"
+     >
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="text-center mx-auto mb-5 wow fadeInUp vk-inline-patrols-53"
+             data-wow-delay="0.1s"
+             >
+
+            <h6 class="text-primary text-uppercase mb-2">
+                Our Journey
+            </h6>
+
+            <h2 class="display-6 fw-bold mb-3">
+                Moments That Became Memories
+            </h2>
+
+            <p class="text-muted mb-0 vk-inline-patrols-52"
+               >
+                From our beginnings to the experiences we share today,
+                every chapter has contributed to the story of Villakazi
+                Rover Crew.
+            </p>
+
+        </div>
+
+        <!-- Timeline -->
+        <div class="position-relative">
+
+            <!-- Central Line -->
+            <div class="d-none d-lg-block vk-inline-patrols-51"
+                 >
+            </div>
+
+            <!-- Timeline Item 1 -->
+            <div class="row align-items-center mb-5 wow fadeInLeft"
+                 data-wow-delay="0.2s">
+
+                <div class="col-lg-5">
+
+                    <div  class="vk-inline-patrols-50">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 d-none d-lg-flex
+                            justify-content-center">
+
+                    <div  class="vk-inline-patrols-49">
+                        <i class="fas fa-flag"></i>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5 mt-4 mt-lg-0">
+
+                    <span class="text-primary fw-bold">
+                        2015
+                    </span>
+
+                    <h3 class="fw-bold mt-2 mb-3">
+                        Where It All Began
+                    </h3>
+
+                    <p class="text-muted mb-0 vk-inline-patrols-48"
+                       >
+                        Villakazi Rover Crew was established in 2015 by
+                        Scout Bobo, Scout Edward Munyui and Scout Silvester
+                        Mwangi under the Kasarani Scouts Local Association
+                        and the Kenya Scouts Association.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="row align-items-center mb-5 wow fadeInRight"
+                 data-wow-delay="0.3s">
+
+                <div class="col-lg-5 order-lg-3">
+
+                    <div  class="vk-inline-patrols-47">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 d-none d-lg-flex
+                            justify-content-center order-lg-2">
+
+                    <div  class="vk-inline-patrols-46">
+                        <i class="fas fa-users"></i>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5 order-lg-1 mt-4 mt-lg-0">
+
+                    <span class="text-success fw-bold">
+                        THE JOURNEY
+                    </span>
+
+                    <h3 class="fw-bold mt-2 mb-3">
+                        Growing Through Fellowship
+                    </h3>
+
+                    <p class="text-muted mb-0 vk-inline-patrols-45"
+                       >
+                        Through shared experiences, teamwork and
+                        fellowship, the crew continued building a
+                        strong culture of participation and belonging.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="row align-items-center mb-5 wow fadeInLeft"
+                 data-wow-delay="0.4s">
+
+                <div class="col-lg-5">
+
+                    <div  class="vk-inline-patrols-44">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 d-none d-lg-flex
+                            justify-content-center">
+
+                    <div  class="vk-inline-patrols-43">
+                        <i class="fas fa-compass"></i>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5 mt-4 mt-lg-0">
+
+                    <span class="text-warning fw-bold">
+                        ADVENTURE & LEARNING
+                    </span>
+
+                    <h3 class="fw-bold mt-2 mb-3">
+                        Learning Beyond the Ordinary
+                    </h3>
+
+                    <p class="text-muted mb-0 vk-inline-patrols-42"
+                       >
+                        Outdoor experiences, practical training and
+                        challenging activities have continued to develop
+                        confidence, leadership and practical skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="row align-items-center wow fadeInRight"
+                 data-wow-delay="0.5s">
+
+                <div class="col-lg-5 order-lg-3">
+
+                    <div  class="vk-inline-patrols-41">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-2 d-none d-lg-flex
+                            justify-content-center order-lg-2">
+
+                    <div  class="vk-inline-patrols-40">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5 order-lg-1 mt-4 mt-lg-0">
+
+                    <span class="text-info fw-bold">
+                        TODAY & BEYOND
+                    </span>
+
+                    <h3 class="fw-bold mt-2 mb-3">
+                        Continuing the Journey
+                    </h3>
+
+                    <p class="text-muted mb-0 vk-inline-patrols-39"
+                       >
+                        The journey continues through service, leadership,
+                        adventure, personal development and meaningful
+                        experiences shared by every generation of Villakazi
+                        Rovers.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Closing Statement -->
+        <div class="text-center mt-5 pt-4 wow fadeInUp"
+             data-wow-delay="0.6s">
+
+            <div class="mx-auto vk-inline-patrols-38"
+                 >
+
+                <i class="fas fa-camera text-primary mb-3 vk-inline-patrols-37"
+                   >
+                </i>
+
+                <h4 class="fw-bold mb-2">
+                    The Story Is Still Being Written
+                </h4>
+
+                <p class="text-muted mb-0">
+                    Every activity, every challenge and every shared
+                    experience adds another page to the Villakazi story.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Gallery Timeline End -->
+
+
+           
+<!-- Memory Vault Start -->
+<div class="container-fluid py-6 vk-inline-patrols-36"
+     id="memory-vault"
+     >
+
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="row align-items-end mb-5">
+
+            <div class="col-lg-7 wow fadeInLeft"
+                 data-wow-delay="0.1s">
+
+                <h6 class="text-primary text-uppercase mb-2">
+                    Memory Vault
+                </h6>
+
+                <h2 class="display-5 fw-bold mb-3">
+                    Moments We Keep
+                </h2>
+
+                <p class="text-muted mb-0 vk-inline-patrols-35"
+                   >
+                    A visual collection of the people, places, activities
+                    and experiences that have become part of the Villakazi
+                    story.
+                </p>
+
+            </div>
+
+            <div class="col-lg-5 mt-4 mt-lg-0 wow fadeInRight"
+                 data-wow-delay="0.2s">
+
+                <!-- Gallery Filter -->
+                <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+
+                    <button type="button"
+                            class="btn btn-primary px-3 py-2 vk-inline-patrols-34"
+                            >
+                        All
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-light px-3 py-2 vk-inline-patrols-33"
+                            >
+                        Adventures
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-light px-3 py-2 vk-inline-patrols-32"
+                            >
+                        Service
+                    </button>
+
+                    <button type="button"
+                            class="btn btn-light px-3 py-2 vk-inline-patrols-31"
+                            >
+                        Events
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Masonry Gallery -->
+        <div class="row g-3">
+
+            <!-- Large Memory -->
+            <div class="col-lg-6 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <a href="{% static 'img/Journey/gallery-1.jpg' %}"
+                   target="_blank"
+                    class="vk-inline-patrols-30">
+
+                    <div  class="vk-inline-patrols-29">
+
+                        <div  class="vk-inline-patrols-28"></div>
+
+                        <div  class="vk-inline-patrols-27">
+
+                            <span class="badge bg-primary mb-2">
+                                Adventure
+                            </span>
+
+                            <h3 class="text-white fw-bold mb-2">
+                                Beyond the Trail
+                            </h3>
+
+                            <p class="text-white mb-0 vk-inline-patrols-26"
+                               >
+                                Experiences that challenge us to explore,
+                                adapt and grow together.
+                            </p>
+
+                        </div>
+
+                        <div  class="vk-inline-patrols-25">
+                            <i class="fas fa-expand"></i>
+                        </div>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-6">
+
+                <div class="row g-3">
+
+                    <!-- Memory 2 -->
+                    <div class="col-md-6 wow fadeInUp"
+                         data-wow-delay="0.3s">
+
+                        <a href="{% static 'img/Journey/gallery-2.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-24">
+
+                            <div  class="vk-inline-patrols-23">
+
+                                <div  class="vk-inline-patrols-22"></div>
+
+                                <div  class="vk-inline-patrols-21">
+
+                                    <small class="text-white vk-inline-patrols-20"
+                                           >
+                                        SERVICE
+                                    </small>
+
+                                    <h5 class="text-white fw-bold mb-0">
+                                        Serving Together
+                                    </h5>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                    <!-- Memory 3 -->
+                    <div class="col-md-6 wow fadeInUp"
+                         data-wow-delay="0.4s">
+
+                        <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-19">
+
+                            <div  class="vk-inline-patrols-18">
+
+                                <div  class="vk-inline-patrols-17"></div>
+
+                                <div  class="vk-inline-patrols-16">
+
+                                    <small class="text-white vk-inline-patrols-15"
+                                           >
+                                        TRAINING
+                                    </small>
+
+                                    <h5 class="text-white fw-bold mb-0">
+                                        Skills in Action
+                                    </h5>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                    <!-- Wide Memory -->
+                    <div class="col-12 wow fadeInUp"
+                         data-wow-delay="0.5s">
+
+                        <a href="{% static 'img/Journey/gallery-3.jpg' %}"
+                           target="_blank"
+                            class="vk-inline-patrols-14">
+
+                            <div  class="vk-inline-patrols-13">
+
+                                <div  class="vk-inline-patrols-12">
+
+                                    <span class="badge bg-info mb-2">
+                                        Fellowship
+                                    </span>
+
+                                    <h4 class="text-white fw-bold mb-2">
+                                        Together We Create Memories
+                                    </h4>
+
+                                    <p class="text-white mb-0 vk-inline-patrols-11"
+                                       >
+                                        Shared moments that strengthen
+                                        friendship and belonging.
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Gallery Footer -->
+        <div class="text-center mt-5 wow fadeInUp"
+             data-wow-delay="0.6s">
+
+            <a href="#moments-in-motion"
+               class="btn btn-outline-primary px-4 py-3 vk-inline-patrols-10"
+               >
+
+                <i class="fas fa-film me-2"></i>
+                Explore More Stories
+
+            </a>
+
+        </div>
+
+    </div>
+</div>
+<!-- Memory Vault End -->
+
+```html id="keepjourney9"
+<!-- Keep the Journey Alive Start -->
+<div class="container-fluid py-6 vk-inline-patrols-9"
+     id="keep-the-journey-alive"
+     >
+
+    <div class="container">
+
+        <div class="row justify-content-center text-center">
+
+            <div class="col-lg-9 wow fadeInUp"
+                 data-wow-delay="0.1s">
+
+                <!-- Icon -->
+                <div class="mb-4">
+                    <div  class="vk-inline-patrols-8">
+                        <i class="fas fa-camera-retro text-white vk-inline-patrols-7"
+                           >
+                        </i>
+                    </div>
+                </div>
+
+                <!-- Heading -->
+                <h6 class="text-primary text-uppercase mb-3 vk-inline-patrols-6"
+                    >
+                    The Story Continues
+                </h6>
+
+                <h2 class="display-4 fw-bold text-white mb-4">
+                    Every Memory Has a Story.
+                    <br>
+                    <span class="text-primary">
+                        Every Story Has a Future.
+                    </span>
+                </h2>
+
+                <!-- Description -->
+                <p class="text-white mx-auto mb-5 vk-inline-patrols-5"
+                   >
+                    These photographs capture where we have been,
+                    the experiences we have shared and the people
+                    who have shaped our journey. But the Villakazi
+                    story is still being written.
+                </p>
+
+                <!-- Actions -->
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+
+                    <a href="#memory-vault"
+                       class="btn btn-primary px-4 py-3 vk-inline-patrols-4"
+                       >
+
+                        <i class="fas fa-images me-2"></i>
+                        Explore Memories
+
+                    </a>
+
+                    <a href="{% url 'contact' %}"
+                       class="btn btn-outline-light px-4 py-3 vk-inline-patrols-3"
+                       >
+
+                        <i class="fas fa-users me-2"></i>
+                        Be Part of the Story
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Closing Divider -->
+        <div class="row justify-content-center mt-5 pt-4">
+
+            <div class="col-lg-8">
+
+                <div  class="vk-inline-patrols-2">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Closing Quote -->
+        <div class="text-center mt-4 wow fadeInUp"
+             data-wow-delay="0.3s">
+
+            <p class="text-white mb-0 vk-inline-patrols-1"
+               >
+
+                <i class="fas fa-compass me-2"></i>
+
+                Adventure &nbsp; • &nbsp;
+                Service &nbsp; • &nbsp;
+                Leadership &nbsp; • &nbsp;
+                Fellowship
+
+            </p>
+
+        </div>
+
+    </div>
+</div>
+<!-- Keep the Journey Alive End -->
+{% endblock %}
+
+
+
+emories
+
+                    </a>
+
+                    <a href="{% url 'contact' %}"
+                       class="btn btn-outline-light px-4 py-3 vk-inline-patrols-3"
+                       >
+
+                        <i class="fas fa-users me-2"></i>
+                        Be Part of the Story
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Closing Divider -->
+        <div class="row justify-content-center mt-5 pt-4">
+
+            <div class="col-lg-8">
+
+                <div  class="vk-inline-patrols-2">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Closing Quote -->
+        <div class="text-center mt-4 wow fadeInUp"
+             data-wow-delay="0.3s">
+
+            <p class="text-white mb-0 vk-inline-patrols-1"
+               >
+
+                <i class="fas fa-compass me-2"></i>
+
+                Adventure &nbsp; • &nbsp;
+                Service &nbsp; • &nbsp;
+                Leadership &nbsp; • &nbsp;
+                Fellowship
+
+            </p>
+
+        </div>
+
+    </div>
+</div>
+<!-- Keep the Journey Alive End -->
+{% endblock %}

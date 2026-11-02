@@ -1,0 +1,86 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Leadership History{% endblock %}
+{% block extra_css %}
+<link href="{% static 'css/pages/leadership_history.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<header class="leadership-history-hero">
+  <div class="container leadership-history-hero-content">
+    <p class="leadership-history-eyebrow">VILLAKAZI ROVER CREW · OUR STORY</p>
+    <h1>Leadership History</h1>
+    <p>Honouring the people and shared commitment that have helped Villakazi grow since its beginning.</p>
+    <a class="leadership-history-scroll" href="#the-beginning">Explore our story <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
+  </div>
+</header>
+
+<main class="leadership-history-page">
+  <section class="container leadership-history-info-grid" id="the-beginning" aria-label="Leadership history information">
+    <article class="leadership-history-info-card">
+      <span class="leadership-history-info-icon"><i class="fas fa-flag" aria-hidden="true"></i></span>
+      <p class="leadership-history-eyebrow">THE FIRST CHAPTER</p>
+      <h2>Founded in 2015</h2>
+      <p>Villakazi Rover Crew was established by Scout Bobo, Scout Edward Munyui and Scout Silvester Mwangi under the Kasarani Scouts Local Association and the Kenya Scouts Association.</p>
+    </article>
+    <article class="leadership-history-info-card leadership-history-info-card-accent">
+      <span class="leadership-history-info-icon"><i class="fas fa-award" aria-hidden="true"></i></span>
+      <p class="leadership-history-eyebrow">A LEGACY OF SERVICE</p>
+      <h2>Leadership through the years</h2>
+      <p>Explore the people who have served the crew, the roles they held, their years of service and the achievements they helped make possible.</p>
+    </article>
+  </section>
+
+  <section class="container leadership-history-archive" aria-labelledby="leadership-archive-heading">
+    <div class="leadership-history-archive-heading">
+      <div>
+        <p class="leadership-history-eyebrow">THE PEOPLE WHO SHAPED OUR STORY</p>
+        <h2 id="leadership-archive-heading">Leadership archive</h2>
+      </div>
+      <span class="leadership-history-count">{{ leadership_record_count }} record{{ leadership_record_count|pluralize }}</span>
+    </div>
+
+    {% for row in leader_rows %}
+    <div class="row g-4 leadership-history-record-row justify-content-center">
+      {% for record in row.records %}
+      <div class="{{ row.column_class }}">
+        <article class="leadership-record-card h-100">
+          <div class="leadership-record-image">
+            <img src="{{ record.image.url }}" alt="{{ record.name }}">
+            <span class="leadership-record-year">{{ record.leadership_year }}</span>
+          </div>
+          <div class="leadership-record-body">
+            <p class="leadership-record-position">{{ record.leadership_position }}</p>
+            <h3>{{ record.name }}</h3>
+            <p class="leadership-record-service"><i class="far fa-clock" aria-hidden="true"></i> {{ record.years_of_service }} of service</p>
+            <div class="leadership-record-detail">
+              <h4><i class="fas fa-medal" aria-hidden="true"></i> Achievements</h4>
+              <p>{{ record.achievements|linebreaksbr }}</p>
+            </div>
+            <div class="leadership-record-detail leadership-record-bio">
+              <h4>Biography</h4>
+              <p>{{ record.bio|linebreaksbr }}</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% empty %}
+    <div class="leadership-history-empty">
+      <i class="fas fa-book-open" aria-hidden="true"></i>
+      <h3>Leadership stories are being gathered</h3>
+      <p>Profiles will appear here as they are added to the archive.</p>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="container leadership-history-links" aria-label="Explore leadership and patrols">
+    <a href="{% url 'crew_leaders' %}"><span class="leadership-history-link-icon"><i class="fas fa-users" aria-hidden="true"></i></span><span><small>MEET THE TEAM</small><strong>Current Leadership</strong></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    <a href="{% url 'patrol_system' %}"><span class="leadership-history-link-icon"><i class="fas fa-compass" aria-hidden="true"></i></span><span><small>EXPLORE OUR ARCHIVE</small><strong>Patrol System</strong></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+  </section>
+</main>
+{% endblock %}
+
+
+ endblock %}

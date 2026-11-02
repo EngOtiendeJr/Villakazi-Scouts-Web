@@ -1,0 +1,50 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+{% block title %}Sign in | {{ site_title }}{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/css/villakazi-login.css' %}"><script defer src="{% static 'admin/js/villakazi-login.js' %}"></script>{% endblock %}
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+{% block content_title %}{% endblock %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+<main class="vk-login-page">
+    <section class="vk-login-card" aria-labelledby="vk-login-title">
+        <header class="vk-login-heading">
+            <img class="vk-login-logo" src="{% static 'img/logo.png' %}" alt="Villakazi Rover Scouts logo">
+            <p class="vk-login-brand">VILLAKAZI ROVER SCOUTS</p>
+            <h1 id="vk-login-title">Welcome back</h1>
+            <p class="vk-login-intro">Sign in to manage your website.</p>
+        </header>
+        <div class="vk-login-form-panel">
+
+        {% if form.errors and not form.non_field_errors %}
+        <p class="errornote">Please correct the errors below.</p>
+        {% endif %}
+        {% if form.non_field_errors %}
+        <div class="errornote" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        {% if user.is_authenticated %}
+        <p class="errornote" role="alert">You are signed in as {{ user.get_username }}, but you do not have access to this page. Sign in with an authorized account.</p>
+        {% endif %}
+
+        <form action="{{ app_path }}" method="post" id="login-form">
+            {% csrf_token %}
+            <div class="form-row">
+                {{ form.username.errors }}
+                <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+                {{ form.username }}
+            </div>
+            <div class="form-row">
+                {{ form.password.errors }}
+                <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+                <div class="vk-password-field">{{ form.password }}<button type="button" id="vk-toggle-password" aria-label="Show password" aria-pressed="false">Show</button></div>
+                <input type="hidden" name="next" value="{{ next }}">
+            </div>
+            <div class="submit-row">
+                <input type="submit" value="Sign in">
+            </div>
+        </form>
+            <p class="vk-login-footer"><span aria-hidden="true">●</span> Authorized crew administrators only</p>
+        </div>
+    </section>
+</main>
+{% endblock %}

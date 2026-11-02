@@ -1,0 +1,158 @@
+.leadership-history-hero {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: #fff;
+  background: linear-gradient(90deg, rgba(12, 43, 75, .86), rgba(12, 43, 75, .34)), url("/static/img/leasdershi-history-2.jpg") center 42% / cover no-repeat;
+}
+
+.leadership-history-hero-content { padding-top: 78px; padding-bottom: 78px; }
+.leadership-history-eyebrow { color: var(--dark); font-size: .76rem; font-weight: 700; letter-spacing: .17em; margin-bottom: 14px; }
+.leadership-history-hero .leadership-history-eyebrow { color: var(--primary); }
+.leadership-history-hero h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; max-width: 760px; margin-bottom: 16px; }
+.leadership-history-hero-content > p:not(.leadership-history-eyebrow) { max-width: 610px; color: rgba(255,255,255,.88); font-size: 1.1rem; line-height: 1.75; }
+.leadership-history-scroll { display: inline-flex; align-items: center; gap: 12px; margin-top: 15px; color: #fff; font-weight: 600; }
+.leadership-history-scroll:hover { color: var(--primary); }
+
+.leadership-history-page { color: var(--dark); }
+.leadership-history-origin { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(38px, 7vw, 88px); align-items: center; padding-top: 94px; padding-bottom: 100px; }
+.leadership-history-photo { position: relative; min-height: 400px; }
+.leadership-history-photo img { width: 100%; height: 100%; min-height: 400px; object-fit: cover; border-radius: 4px; box-shadow: 22px 22px 0 var(--light); }
+.leadership-history-photo-caption { position: absolute; bottom: 18px; left: 18px; padding: 9px 14px; color: #fff; background: rgba(12, 43, 75, .88); font-size: .85rem; }
+.leadership-history-copy h2, .leadership-history-continuing h2 { color: var(--dark); font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 21px; }
+.leadership-history-copy > p:not(.leadership-history-eyebrow) { color: #757575; line-height: 1.85; margin-bottom: 15px; }
+.leadership-history-founders { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+.leadership-history-founders span { padding: 8px 12px; border: 1px solid #e6e4dc; border-radius: 2px; color: var(--dark); font-size: .85rem; font-weight: 600; }
+
+.leadership-history-continuing { background: var(--light); padding: 72px 0; }
+.leadership-history-continuing-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+.leadership-history-continuing h2 { margin-bottom: 0; }
+.leadership-history-continuing-inner > p { margin: 0; color: #757575; line-height: 1.85; max-width: 540px; }
+.leadership-history-links { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding-top: 58px; padding-bottom: 75px; }
+.leadership-history-links > a { display: flex; align-items: center; gap: 17px; padding: 23px; border: 1px solid #dee2e6; color: #2e4435; transition: border-color .2s ease, transform .2s ease; }
+.leadership-history-links > a:hover { border-color: #c99a37; transform: translateY(-3px); }
+.leadership-history-link-icon { width: 46px; height: 46px; display: grid; place-items: center; flex: 0 0 auto; color: #fff; background: var(--dark); }
+.leadership-history-links > a > span:nth-child(2) { display: grid; gap: 4px; flex: 1; }
+.leadership-history-links small { color: var(--dark); font-size: .68rem; letter-spacing: .12em; font-weight: 700; }
+.leadership-history-links strong { font-size: 1.03rem; }
+.leadership-history-links > a > i { color: var(--dark); }
+
+.leadership-history-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  padding-top: 70px;
+  padding-bottom: 72px;
+}
+.leadership-history-info-card {
+  position: relative;
+  min-height: 260px;
+  padding: 34px 36px;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(12, 43, 75, .07);
+}
+.leadership-history-info-card-accent { background: var(--light); }
+.leadership-history-info-icon {
+  display: inline-grid;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 22px;
+  place-items: center;
+  color: #fff;
+  background: var(--dark);
+}
+.leadership-history-info-card h2 {
+  margin-bottom: 12px;
+  color: var(--dark);
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+.leadership-history-info-card > p:last-child { color: #757575; line-height: 1.8; margin: 0; }
+
+.leadership-history-archive { padding-bottom: 20px; }
+.leadership-history-archive-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.leadership-history-archive-heading h2 {
+  margin: 0;
+  color: var(--dark);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+}
+.leadership-history-count {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border: 1px solid #dee2e6;
+  color: var(--dark);
+  font-size: .9rem;
+}
+.leadership-history-record-row { margin-bottom: 26px; }
+.leadership-record-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(12, 43, 75, .09);
+}
+.leadership-record-image {
+  position: relative;
+  height: 250px;
+  flex: 0 0 250px;
+  overflow: hidden;
+  background: var(--light);
+}
+.leadership-record-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.leadership-record-year {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 7px 11px;
+  color: #fff;
+  background: rgba(12, 43, 75, .92);
+  font-size: .82rem;
+  font-weight: 700;
+}
+.leadership-record-body { display: flex; flex: 1; flex-direction: column; padding: 24px; }
+.leadership-record-position { margin-bottom: 6px; color: var(--dark); font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.leadership-record-body h3 { margin-bottom: 8px; color: var(--dark); font-size: 1.4rem; font-weight: 700; }
+.leadership-record-service { margin: 0 0 19px; color: #757575; font-size: .9rem; }
+.leadership-record-service i { color: var(--primary); margin-right: 5px; }
+.leadership-record-detail { margin-top: 3px; }
+.leadership-record-detail h4 { margin-bottom: 7px; color: var(--dark); font-size: .91rem; font-weight: 700; }
+.leadership-record-detail h4 i { color: var(--primary); margin-right: 5px; }
+.leadership-record-detail p { margin: 0; color: #757575; font-size: .9rem; line-height: 1.7; }
+.leadership-record-bio { padding-top: 17px; margin-top: auto; }
+.leadership-history-empty { padding: 56px 24px; text-align: center; background: var(--light); color: #757575; }
+.leadership-history-empty > i { margin-bottom: 15px; color: var(--primary); font-size: 2rem; }
+.leadership-history-empty h3 { color: var(--dark); font-size: 1.35rem; }
+.leadership-history-empty p { margin-bottom: 0; }
+
+@media (max-width: 767.98px) {
+  .leadership-history-hero { min-height: 380px; }
+  .leadership-history-origin { grid-template-columns: 1fr; padding-top: 60px; padding-bottom: 68px; }
+  .leadership-history-photo, .leadership-history-photo img { min-height: 290px; }
+  .leadership-history-continuing-inner, .leadership-history-links { grid-template-columns: 1fr; gap: 24px; }
+  .leadership-history-continuing { padding: 56px 0; }
+  .leadership-history-links { padding-top: 40px; padding-bottom: 55px; }
+  .leadership-history-info-grid { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 52px; }
+  .leadership-history-info-card { min-height: auto; padding: 28px; }
+  .leadership-history-archive-heading { align-items: start; flex-direction: column; }
+  .leadership-record-image { height: 270px; flex-basis: 270px; }
+  .leadership-record-body { min-height: 330px; }
+}
+
+/* Match the site's gold-and-navy cards and rounded image treatments. */
+.leadership-history-info-card,
+.leadership-record-card { border-radius: 14px; }
+.leadership-history-info-icon { border-radius: 8px; }
+.leadership-record-image img { transition: transform .35s ease; }
+.leadership-record-card:hover .leadership-record-image img { transform: scale(1.035); }
+.leadership-history-links > a { border-radius: 8px; }

@@ -1,0 +1,28 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}{{ article.title }} | News{% endblock %}
+{% block extra_css %}
+<link href="{% static 'css/pages/news.css' %}" rel="stylesheet" />
+{% endblock %}
+{% block content %}
+<main class="container-fluid py-6">
+    <article class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <a href="{% url 'news' %}" class="btn btn-outline-primary mb-4"><i class="fas fa-arrow-left me-2" aria-hidden="true"></i>Back to News</a>
+                {% if article.image %}
+                <img src="{{ article.image.url }}" alt="{{ article.title }}" class="img-fluid w-100 rounded mb-4">
+                {% endif %}
+                <div class="d-flex flex-wrap align-items-center gap-3 mb-3 text-muted">
+                    {% if article.category %}<span class="text-primary">{{ article.category }}</span>{% endif %}
+                    <time datetime="{{ article.published_at|date:'Y-m-d\TH:i' }}">{{ article.published_at|date:"F j, Y · g:i A" }}</time>
+                    {% if article.author %}<span>By {{ article.author }}</span>{% endif %}
+                </div>
+                <h1 class="display-5 mb-4">{{ article.title }}</h1>
+                {% if article.summary %}<p class="lead">{{ article.summary }}</p>{% endif %}
+                <div class="news-article-content">{{ article.content|linebreaks }}</div>
+            </div>
+        </div>
+    </article>
+</main>
+{% endblock %}

@@ -1,0 +1,35 @@
+:root { --vk-login-navy: #102f4d; --vk-login-gold: #edbd27; --vk-login-ink: #172b3f; --vk-login-muted: #748397; }
+body.login { min-height: 100vh; background: #edf2f5; }
+body.login #header { display: none; }
+body.login #container { min-width: 0; min-height: 100vh; background: transparent; }
+body.login #content { box-sizing: border-box; width: 100%; max-width: none; min-height: 100vh; margin: 0; padding: clamp(18px,5vh,56px) 18px; display: grid; place-items: center; background: radial-gradient(ellipse at 14% 9%,rgba(237,189,39,.17),transparent 34%),radial-gradient(ellipse at 88% 92%,rgba(22,70,107,.09),transparent 38%),linear-gradient(145deg,#f8fafb,#e8eef2); }
+body.login #content-main { float: none; width: min(100%, 460px); margin: 0; }
+.vk-login-page { width: 100%; }
+.vk-login-card { box-sizing: border-box; width: 100%; padding: clamp(30px,6vw,52px); border: 1px solid #e0e7ec; border-radius: 24px; background: rgba(255,255,255,.96); box-shadow: 0 28px 80px rgba(12,43,75,.15); animation: vk-login-arrive .45s cubic-bezier(.2,.75,.25,1) both; }
+.vk-login-heading { margin: 0 0 30px; text-align: center; }
+.vk-login-logo { display: block; width: 76px; height: 76px; margin: 0 auto 16px; padding: 7px; object-fit: contain; border: 1px solid #e8edf1; border-radius: 22px; background: #fff; box-shadow: 0 9px 24px rgba(12,43,75,.1); }
+.vk-login-brand { margin: 0 0 10px; color: #987400; font-size: 10px; font-weight: 800; letter-spacing: 1.8px; }
+.vk-login-heading h1 { margin: 0; color: var(--vk-login-navy); font-size: clamp(27px,5vw,34px); font-weight: 760; line-height: 1.15; letter-spacing: -.7px; }
+.vk-login-intro { margin: 9px 0 0; color: var(--vk-login-muted); font-size: 14px; }
+.vk-login-card #login-form { text-align: left; }
+.vk-login-card .form-row { display: grid; gap: 8px; margin: 0 0 19px; padding: 0; border: 0; }
+.vk-login-card label { color: #26394b; font-size: 12px; font-weight: 750; }
+.vk-login-card input[type="text"],.vk-login-card input[type="password"] { box-sizing: border-box; width: 100%; min-height: 50px; margin: 0; padding: 12px 14px; border: 1px solid #d8e1e8; border-radius: 11px; background: #fafcfd; color: var(--vk-login-ink); font: inherit; font-size: 14px; transition: border-color .18s,box-shadow .18s,background .18s; }
+.vk-login-card input[type="text"]:hover,.vk-login-card input[type="password"]:hover { border-color: #b9cbd8; }
+.vk-login-card input[type="text"]:focus,.vk-login-card input[type="password"]:focus { border-color: #2975a3; outline: 0; background: #fff; box-shadow: 0 0 0 4px rgba(41,117,163,.13); }
+.vk-password-field { position: relative; }
+.vk-password-field input { padding-right: 66px!important; }
+.vk-password-field button { position: absolute; top: 50%; right: 11px; transform: translateY(-50%); padding: 6px 8px; border: 0; border-radius: 7px; background: transparent; color: #47667f; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; transition: background .16s,color .16s; }
+.vk-password-field button:hover,.vk-password-field button:focus-visible { background: #edf4f8; color: var(--vk-login-navy); outline: 2px solid #7eb4d3; }
+.vk-login-card .submit-row { margin: 26px 0 0; padding: 0; border: 0; background: transparent; text-align: initial; }
+.vk-login-card input[type="submit"] { width: 100%; min-height: 51px; border: 0; border-radius: 11px; background: linear-gradient(100deg,#102f4d,#174b70); color: #fff; font-size: 13px; font-weight: 750; letter-spacing: .2px; cursor: pointer; box-shadow: 0 8px 18px rgba(16,47,77,.16); transition: transform .18s,box-shadow .18s,filter .18s; }
+.vk-login-card input[type="submit"]:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 12px 24px rgba(16,47,77,.22); }
+.vk-login-card input[type="submit"]:active { transform: translateY(0); }
+.vk-login-card input[type="submit"]:disabled { opacity: .75; cursor: wait; }
+.vk-login-card .errornote { margin: 0 0 18px; padding: 11px 13px; border: 1px solid #f0c6c3; border-radius: 9px; background: #fff4f3; color: #9b2c24; text-align: left; font-size: 12px; }
+.vk-login-card .errorlist { margin: 0; padding: 0; color: #a52a24; list-style: none; font-size: 12px; }
+.vk-login-footer { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 24px 0 0; color: #8793a0; font-size: 11px; text-align: center; }
+.vk-login-footer span { color: #31a074; font-size: 8px; }
+@keyframes vk-login-arrive { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 480px) { body.login #content { padding: 14px; } .vk-login-card { padding: 30px 24px 25px; border-radius: 19px; } .vk-login-logo { width: 66px; height: 66px; border-radius: 19px; } .vk-login-heading { margin-bottom: 25px; } }
+@media (prefers-reduced-motion: reduce) { .vk-login-card { animation: none; } .vk-login-card input[type="text"],.vk-login-card input[type="password"],.vk-password-field button,.vk-login-card input[type="submit"] { transition: none; } .vk-login-card input[type="submit"]:hover { transform: none; } }

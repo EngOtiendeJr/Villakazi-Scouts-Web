@@ -1,0 +1,308 @@
+.patrol-history-hero {
+  display: flex;
+  min-height: 410px;
+  align-items: center;
+  background-image: linear-gradient(90deg, rgba(5, 28, 49, .88), rgba(8, 38, 60, .48)), url('/static/img/patrol_system.jpeg');
+  background-position: center 43%;
+  background-size: cover;
+  color: #fff;
+}
+
+.patrol-history-hero-content {
+  padding-top: 78px;
+  padding-bottom: 78px;
+}
+
+.patrol-history-kicker {
+  margin: 0 0 11px;
+  color: #e3b91e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.patrol-history-hero h1 {
+  max-width: 750px;
+  margin: 0 0 16px;
+  color: #fff;
+  font-size: clamp(2.7rem, 6vw, 4.4rem);
+  font-weight: 700;
+}
+
+.patrol-history-hero-content > p:not(.patrol-history-kicker) {
+  max-width: 650px;
+  margin: 0;
+  color: #f2f5f7;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.patrol-history-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 28px;
+  color: #f2f5f7;
+  font-size: 12px;
+}
+
+.patrol-history-summary span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.patrol-history-summary strong {
+  color: #f3c634;
+  font-size: 21px;
+}
+
+.patrol-history-main {
+  background: #f7f8f9;
+}
+
+.patrol-history-intro {
+  max-width: 720px;
+  margin: 0 auto 42px;
+  text-align: center;
+}
+
+.patrol-history-intro h2 {
+  margin: 0 0 11px;
+  color: #0c2b4b;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  font-weight: 700;
+}
+
+.patrol-history-intro > p:last-child {
+  margin: 0;
+  color: #687887;
+  line-height: 1.75;
+}
+
+.patrol-history-record {
+  overflow: hidden;
+  margin-bottom: 32px;
+  border: 1px solid #e2e7eb;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 9px 28px rgba(16, 39, 58, .06);
+}
+
+.patrol-history-overview {
+  min-height: 290px;
+}
+
+.patrol-history-identity {
+  display: flex;
+  min-height: 280px;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: #0c2b4b;
+  color: #fff;
+  text-align: center;
+}
+
+.patrol-history-record:nth-child(even) .patrol-history-identity {
+  order: 2;
+  background: #173d58;
+}
+
+.patrol-history-record:nth-child(even) .patrol-history-details {
+  order: 1;
+}
+
+.patrol-history-identity-inner {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+
+.patrol-history-logo,
+.patrol-history-logo-placeholder {
+  width: 124px;
+  height: 124px;
+  margin-bottom: 20px;
+  border: 4px solid rgba(255, 255, 255, .75);
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
+.patrol-history-logo-placeholder {
+  display: grid;
+  place-items: center;
+  background: #f3c634;
+  color: #0c2b4b;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.patrol-history-label {
+  margin: 0 0 5px;
+  color: #f3c634;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.patrol-history-identity h3 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.patrol-history-years {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px solid #ffffff50;
+  border-radius: 20px;
+  color: #f4f6f8;
+  font-size: 12px;
+}
+
+.patrol-history-details {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: 22px;
+  padding: 38px clamp(25px, 5vw, 58px);
+}
+
+.patrol-history-copy h4 {
+  margin: 0 0 10px;
+  color: #0c2b4b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.patrol-history-copy h4 i {
+  margin-right: 7px;
+  color: #a27d09;
+}
+
+.patrol-history-copy p,
+.patrol-history-empty-copy {
+  margin: 0;
+  color: #687887;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.patrol-history-gallery {
+  padding: 24px 28px 28px;
+  border-top: 1px solid #e9edf0;
+  background: #fcfcfd;
+}
+
+.patrol-history-gallery-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.patrol-history-gallery-heading h4 {
+  margin: 0;
+  color: #0c2b4b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.patrol-history-gallery-heading span {
+  color: #758290;
+  font-size: 11px;
+}
+
+.patrol-history-photo {
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  border: 1px solid #e5e9ec;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.patrol-history-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.patrol-history-photo figcaption {
+  padding: 9px 11px;
+  color: #536575;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.patrol-history-empty {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 52px 25px;
+  border: 1px dashed #cbd4db;
+  border-radius: 12px;
+  color: #687887;
+  text-align: center;
+}
+
+.patrol-history-empty > i {
+  margin-bottom: 13px;
+  color: #a27d09;
+  font-size: 28px;
+}
+
+.patrol-history-empty h3 {
+  color: #0c2b4b;
+  font-size: 19px;
+}
+
+.patrol-history-empty p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 991px) {
+  .patrol-history-record:nth-child(even) .patrol-history-identity,
+  .patrol-history-record:nth-child(even) .patrol-history-details {
+    order: initial;
+  }
+
+  .patrol-history-identity {
+    min-height: 245px;
+  }
+}
+
+@media (max-width: 575px) {
+  .patrol-history-hero {
+    min-height: 370px;
+    background-position: 53% center;
+  }
+
+  .patrol-history-hero-content {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .patrol-history-hero-content > p:not(.patrol-history-kicker) {
+    font-size: 15px;
+  }
+
+  .patrol-history-identity {
+    padding: 26px 18px;
+  }
+
+  .patrol-history-details {
+    padding: 26px 22px;
+  }
+
+  .patrol-history-gallery {
+    padding: 20px 16px;
+  }
+}

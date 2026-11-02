@@ -1,0 +1,198 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}{% if is_category_page %}{{ category_title }} | Gallery{% else %}Gallery{% endif %}{% endblock %}
+{% block extra_css %}
+<link href="{% static 'css/pages/gallery.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<div class="gallery-page">
+    <header class="container-fluid page-header py-6 my-6 mt-0 wow fadeIn vk-inline-gallery-22"
+            data-wow-delay="0.1s">
+        <div class="container text-center">
+            <h1 class="display-4 text-white mb-3 vk-inline-gallery-21">
+                {% if is_category_page %}{{ category_title }}{% else %}Our Gallery{% endif %}
+            </h1>
+            <p class="text-white mb-0 vk-inline-gallery-20">
+                {% if is_category_page %}
+                {{ category_description }}
+                {% else %}
+                Moments from Villakazi Rover Crew activities, events, service and fellowship.
+                {% endif %}
+            </p>
+        </div>
+    </header>
+
+    <section class="container-fluid py-6">
+        <div class="container">
+            <div class="text-center mx-auto mb-5 wow fadeInUp vk-inline-gallery-19"
+                 data-wow-delay="0.1s">
+                <h6 class="text-primary text-uppercase mb-2 vk-inline-gallery-18">Villakazi Rover Crew</h6>
+                <h2 class="display-6 mb-3 vk-inline-gallery-17">
+                    {% if is_category_page %}{{ category_title }} Gallery{% else %}Moments From Our Journey{% endif %}
+                </h2>
+                <p class="mb-0 vk-inline-gallery-16">
+                    {% if is_category_page %}
+                    Browse {{ category_title|lower }} photographs and follow each moment back to its event.
+                    {% else %}
+                    Browse photographs from our events and see the people, places and experiences
+                    that shape the crew’s journey.
+                    {% endif %}
+                </p>
+            </div>
+
+            {% if is_category_page %}
+            <nav class="gallery-category-nav" aria-label="Gallery categories">
+                <a href="{% url 'gallery' %}" class="gallery-category-chip">All photographs</a>
+                {% for category in categories %}
+                <a href="{% url 'gallery_category' category.slug %}"
+                   class="gallery-category-chip{% if category.slug == category_slug %} active{% endif %}"
+                   {% if category.slug == category_slug %}aria-current="page"{% endif %}>
+                    {{ category.title }}
+                </a>
+                {% endfor %}
+            </nav>
+            {% else %}
+            <section class="gallery-category-section" aria-labelledby="gallery-categories-heading">
+                <div class="gallery-category-heading">
+                    <div>
+                        <h2 id="gallery-categories-heading">Browse by category</h2>
+                        <p>Choose a collection to explore its photographs.</p>
+                    </div>
+                </div>
+                <div class="row g-3 mb-5">
+                    {% for category in categories %}
+                    <div class="col-xl-3 col-md-6">
+                        <a href="{% url 'gallery_category' category.slug %}" class="gallery-category-card">
+                            {% if category.image %}
+                            <img src="{{ category.image.image.url }}" alt="">
+                            {% else %}
+                            <span class="gallery-category-placeholder" aria-hidden="true">
+                                <i class="{{ category.icon }}"></i>
+                            </span>
+                            {% endif %}
+                            <span class="gallery-category-card-body">
+                                <span class="gallery-category-card-title">{{ category.title }}</span>
+                                <span class="gallery-category-card-description">{{ category.description }}</span>
+                                <span class="gallery-category-card-count">
+                                    {{ category.count }} {% if category.count == 1 %}photograph{% else %}photographs{% endif %}
+                                    <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                </span>
+                            </span>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endif %}
+
+            <div class="gallery-toolbar">
+                <p class="gallery-count" aria-live="polite">
+                    <strong>{{ image_count }}</strong>
+                    {% if image_count == 1 %}photograph{% else %}photographs{% endif %}
+                    {% if selected_event %}from {{ selected_event.title }}{% endif %}
+                </p>
+
+                <form method="get" action="{% if is_category_page %}{% url 'gallery_category' category_slug %}{% else %}{% url 'gallery' %}{% endif %}" class="gallery-filter-form">
+                    <label for="gallery-event-filter">Filter by event</label>
+                    <select id="gallery-event-filter" name="event">
+                        <option value="">All events</option>
+                        {% for event in events %}
+                        <option value="{{ event.id }}"{% if selected_event.id == event.id %} selected{% endif %}>
+                            {{ event.title }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary">Apply</button>
+                    {% if selected_event %}
+                    <a href="{% if is_category_page %}{% url 'gallery_category' category_slug %}{% else %}{% url 'gallery' %}{% endif %}" class="gallery-clear-filter">Clear filter</a>
+                    {% endif %}
+                </form>
+            </div>
+
+            <div class="row g-4">
+                {% for image in gallery_images %}
+                <div class="col-xl-3 col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <article class="gallery-photo-card">
+                        <a href="{{ image.image.url }}"
+                           class="gallery-photo-link"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Open photograph from {{ image.event.title }}">
+                            <img src="{{ image.image.url }}"
+                                 alt="{% if image.caption %}{{ image.caption }}{% else %}Photograph from {{ image.event.title }}{% endif %}">
+                            <span class="gallery-photo-action">
+                                <i class="fas fa-expand-alt" aria-hidden="true"></i>
+                                View photograph
+                            </span>
+                        </a>
+                        <div class="gallery-photo-details">
+                            {% if image.caption %}
+                            <p class="gallery-photo-caption">{{ image.caption }}</p>
+                            {% else %}
+                            <p class="gallery-photo-caption">A moment from the crew’s journey</p>
+                            {% endif %}
+                            <div class="gallery-photo-meta">
+                                <a href="{% url 'event_gallery' image.event_id %}">{{ image.event.title }}</a>
+                                <time datetime="{{ image.uploaded_at|date:'Y-m-d' }}">
+                                    {{ image.uploaded_at|date:"M j, Y" }}
+                                </time>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                {% empty %}
+                <div class="col-12">
+                    <div class="text-center vk-inline-gallery-8" role="status">
+                        <div class="vk-inline-gallery-7" aria-hidden="true">
+                            <i class="fas fa-images"></i>
+                        </div>
+                        <h3 class="vk-inline-gallery-6">
+                            {% if selected_event %}No photographs for this event yet{% else %}Gallery Coming Soon{% endif %}
+                        </h3>
+                        <p class="vk-inline-gallery-5">
+                            {% if selected_event %}
+                            Photographs from {{ selected_event.title }} will appear here when they are added.
+                            {% else %}
+                            Photographs from Villakazi events and activities will appear here as they are added.
+                            {% endif %}
+                        </p>
+                        {% if selected_event %}
+                        <a href="{% if is_category_page %}{% url 'gallery_category' category_slug %}{% else %}{% url 'gallery' %}{% endif %}" class="btn btn-outline-primary mt-3">View all photographs</a>
+                        {% else %}
+                        <a href="{% url 'events' %}" class="btn btn-outline-primary mt-3">Explore events</a>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="container-fluid pb-6">
+        <div class="container">
+            <div class="row justify-content-center wow fadeInUp" data-wow-delay="0.2s">
+                <div class="col-lg-9">
+                    <div class="vk-inline-gallery-4">
+                        <div class="vk-inline-gallery-3" aria-hidden="true">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h2 class="vk-inline-gallery-2">Capturing the Villakazi Story</h2>
+                        <p class="vk-inline-gallery-1">
+                            Our gallery brings together moments from crew events and activities,
+                            preserving the experiences and service that shape Villakazi Rover Crew.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+
+
+  </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

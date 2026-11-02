@@ -1,0 +1,423 @@
+{% extends "index.html" %}
+{% block title %} News {% endblock %}
+{% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/news.css' %}" rel="stylesheet" />
+{% endblock %}
+
+
+{% block content %}
+<!-- News Start -->
+<div class="container-fluid py-6">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div
+            class="text-center mx-auto mb-5 wow fadeInUp vk-inline-news-40"
+            data-wow-delay="0.1s"
+            
+        >
+            <h6
+                class="text-primary text-uppercase mb-2 vk-inline-news-39"
+                
+            >
+                News &amp; Updates
+            </h6>
+
+            <h1
+                class="display-6 mb-3 vk-inline-news-38"
+                
+            >
+                Latest News
+            </h1>
+
+            <p
+                class="mb-0 vk-inline-news-37"
+                
+            >
+                Stay informed about the latest developments, achievements,
+                announcements, activities, programmes, and stories from
+                Villakazi Rover Crew.
+            </p>
+        </div>
+
+
+        <!-- Featured News -->
+        {% if featured_news %}
+        <div class="row g-4 mb-5">
+
+            {% for news in featured_news|slice:":1" %}
+
+            <div
+                class="col-lg-12 wow fadeInUp"
+                data-wow-delay="0.1s"
+            >
+
+                <div
+                    
+                 class="vk-inline-news-36">
+
+                    <div class="row g-0 align-items-stretch">
+
+                        <!-- Featured Image -->
+                        <div class="col-lg-6">
+
+                            {% if news.image %}
+
+                            <div
+                                
+                             class="vk-inline-news-35">
+                                <img
+                                    src="{{ news.image.url }}"
+                                    alt="{{ news.title }}"
+                                    
+                                 class="vk-inline-news-34">
+                            </div>
+
+                            {% else %}
+
+                            <div
+                                
+                             class="vk-inline-news-33">
+                                <i
+                                    class="fas fa-newspaper vk-inline-news-32"
+                                    
+                                ></i>
+                            </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Featured Content -->
+                        <div class="col-lg-6">
+
+                            <div
+                                
+                             class="vk-inline-news-31">
+
+                                <div
+                                    
+                                 class="vk-inline-news-30">
+
+                                    {% if news.category %}
+                                    <span
+                                        
+                                     class="vk-inline-news-29">
+                                        {{ news.category }}
+                                    </span>
+                                    {% endif %}
+
+                                    {% if news.published_at %}
+                                    <span
+                                        
+                                     class="vk-inline-news-28">
+                                        <i class="far fa-calendar-alt me-1"></i>
+                                        {{ news.published_at|date:"M d, Y" }}
+                                    </span>
+                                    {% endif %}
+
+                                </div>
+
+
+                                <h2
+                                    
+                                 class="vk-inline-news-27">
+                                    {{ news.title }}
+                                </h2>
+
+
+                                <p
+                                    
+                                 class="vk-inline-news-26">
+                                    {{ news.summary|default:news.content|truncatewords:35 }}
+                                </p>
+
+
+                                {% if news.author %}
+                                <div
+                                    
+                                 class="vk-inline-news-25">
+                                    <i class="fas fa-user me-1 text-primary"></i>
+                                    By {{ news.author }}
+                                </div>
+                                {% endif %}
+
+
+                                <div>
+
+                                    <a
+                                        href="{% url 'news_detail' news.id %}"
+                                        class="btn btn-primary py-2 px-4 vk-inline-news-24"
+                                        
+                                    >
+                                        Read Full Story
+                                        <i class="fas fa-arrow-right ms-2"></i>
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+        {% endif %}
+
+
+        <!-- News Grid -->
+        <div class="row g-4">
+
+            {% for news in news_list %}
+
+            <div
+                class="col-xl-4 col-lg-4 col-md-6 wow fadeInUp"
+                data-wow-delay="0.1s"
+            >
+
+                <article
+                    
+                 class="vk-inline-news-23">
+
+                    <!-- Image -->
+                    {% if news.image %}
+
+                    <div
+                        
+                     class="vk-inline-news-22">
+                        <img
+                            src="{{ news.image.url }}"
+                            alt="{{ news.title }}"
+                            
+                         class="vk-inline-news-21">
+                    </div>
+
+                    {% else %}
+
+                    <div
+                        
+                     class="vk-inline-news-20">
+                        <i
+                            class="fas fa-newspaper vk-inline-news-19"
+                            
+                        ></i>
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Content -->
+                    <div
+                        
+                     class="vk-inline-news-18">
+
+                        <!-- Meta -->
+                        <div
+                            
+                         class="vk-inline-news-17">
+
+                            {% if news.category %}
+                            <span
+                                
+                             class="vk-inline-news-16">
+                                {{ news.category }}
+                            </span>
+                            {% endif %}
+
+                            {% if news.published_at %}
+                            <span
+                                
+                             class="vk-inline-news-15">
+                                {{ news.published_at|date:"M d, Y" }}
+                            </span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Title -->
+                        <h4
+                            
+                         class="vk-inline-news-14">
+                            {{ news.title }}
+                        </h4>
+
+
+                        <!-- Excerpt -->
+                        <p
+                            
+                         class="vk-inline-news-13">
+                            {{ news.summary|default:news.content|truncatewords:24 }}
+                        </p>
+
+
+                        <!-- Footer -->
+                        <div
+                            
+                         class="vk-inline-news-12">
+
+                            {% if news.author %}
+
+                            <span
+                                
+                             class="vk-inline-news-11">
+                                <i class="fas fa-user me-1"></i>
+                                {{ news.author }}
+                            </span>
+
+                            {% else %}
+
+                            <span></span>
+
+                            {% endif %}
+
+
+                            <a
+                                href="{% url 'news_detail' news.id %}"
+                                
+                             class="vk-inline-news-10">
+                                Read More
+                                <i class="fas fa-arrow-right ms-1"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% empty %}
+
+            <!-- Empty State -->
+            <div class="col-12">
+
+                <div
+                    
+                 class="vk-inline-news-9">
+
+                    <div
+                        
+                     class="vk-inline-news-8">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+
+                    <h3
+                        
+                     class="vk-inline-news-7">
+                        No News Available
+                    </h3>
+
+                    <p
+                        
+                     class="vk-inline-news-6">
+                        There are currently no news articles available.
+                        Please check back for the latest updates from
+                        Villakazi Rover Crew.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Pagination -->
+        {% if is_paginated %}
+        <div
+            class="d-flex justify-content-center mt-5 wow fadeInUp"
+            data-wow-delay="0.2s"
+        >
+
+            <nav aria-label="News pagination">
+
+                <ul
+                    class="pagination vk-inline-news-5"
+                    
+                >
+
+                    {% if page_obj.has_previous %}
+                    <li class="page-item">
+
+                        <a
+                            class="page-link vk-inline-news-4"
+                            href="?page={{ page_obj.previous_page_number }}"
+                            
+                        >
+                            <i class="fas fa-chevron-left"></i>
+                        </a>
+
+                    </li>
+                    {% endif %}
+
+
+                    {% for num in page_obj.paginator.page_range %}
+
+                    {% if page_obj.number == num %}
+
+                    <li class="page-item active">
+                        <span
+                            class="page-link vk-inline-news-3"
+                            
+                        >
+                            {{ num }}
+                        </span>
+                    </li>
+
+                    {% else %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link vk-inline-news-2"
+                            href="?page={{ num }}"
+                            
+                        >
+                            {{ num }}
+                        </a>
+
+                    </li>
+
+                    {% endif %}
+
+                    {% endfor %}
+
+
+                    {% if page_obj.has_next %}
+                    <li class="page-item">
+
+                        <a
+                            class="page-link vk-inline-news-1"
+                            href="?page={{ page_obj.next_page_number }}"
+                            
+                        >
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+
+                    </li>
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+<!-- News End -->
+{% endblock %}

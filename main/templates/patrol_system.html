@@ -1,0 +1,103 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Patrol System{% endblock %}
+{% block extra_css %}
+<link href="{% static 'css/pages/patrol_system.css' %}" rel="stylesheet" />
+{% endblock %}
+
+{% block content %}
+<header class="patrol-history-hero">
+  <div class="container patrol-history-hero-content">
+    <p class="patrol-history-kicker">VILLAKAZI ROVER CREW · OUR STORY</p>
+    <h1>The Patrol System</h1>
+    <p>Remembering the patrols, people, achievements and moments that have shaped Villakazi through the years.</p>
+    <div class="patrol-history-summary" aria-label="Patrol history at a glance">
+      <span><strong>{{ patrol_count }}</strong> patrol{{ patrol_count|pluralize }} recorded</span>
+      <span><strong>{{ patrol_photo_count }}</strong> photo{{ patrol_photo_count|pluralize }} in the archive</span>
+    </div>
+  </div>
+</header>
+
+<main class="patrol-history-main">
+  <section class="container py-6" aria-labelledby="patrol-history-heading">
+    <div class="patrol-history-intro">
+      <p class="patrol-history-kicker">A LIVING ARCHIVE</p>
+      <h2 id="patrol-history-heading">Patrols through the years</h2>
+      <p>Each patrol holds a part of the crew’s story. Explore their details and achievements, then look through the photographs shared by the crew.</p>
+    </div>
+
+    <div class="patrol-history-list">
+      {% for patrol in patrols %}
+      <article class="patrol-history-record">
+        <div class="row g-0 align-items-stretch patrol-history-overview">
+          <div class="col-lg-5 patrol-history-identity">
+            <div class="patrol-history-identity-inner">
+              {% if patrol.logo %}
+              <img class="patrol-history-logo" src="{{ patrol.logo.url }}" alt="{{ patrol.name }} patrol logo">
+              {% else %}
+              <div class="patrol-history-logo-placeholder" aria-hidden="true"><span>{{ patrol.name|slice:":1"|upper }}</span></div>
+              {% endif %}
+              <p class="patrol-history-label">PATROL ARCHIVE</p>
+              <h3>{{ patrol.name }}</h3>
+              <p class="patrol-history-years">
+                {% if patrol.start_year and patrol.end_year %}{{ patrol.start_year }} – {{ patrol.end_year }}
+                {% elif patrol.start_year %}From {{ patrol.start_year }}
+                {% elif patrol.end_year %}Ended {{ patrol.end_year }}
+                {% else %}Years not recorded{% endif %}
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-7 patrol-history-details">
+            {% if patrol.description %}
+            <div class="patrol-history-copy">
+              <h4>About this patrol</h4>
+              <p>{{ patrol.description|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+            {% if patrol.achievements %}
+            <div class="patrol-history-copy patrol-history-achievements">
+              <h4><i class="fas fa-award" aria-hidden="true"></i> Achievements</h4>
+              <p>{{ patrol.achievements|linebreaksbr }}</p>
+            </div>
+            {% endif %}
+            {% if not patrol.description and not patrol.achievements %}
+            <p class="patrol-history-empty-copy">Details and achievements for this patrol will be added to the archive.</p>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if patrol.history_photos %}
+        <div class="patrol-history-gallery">
+          <div class="patrol-history-gallery-heading">
+            <h4>Moments from {{ patrol.name }}</h4>
+            <span>{{ patrol.history_photos|length }} photo{{ patrol.history_photos|length|pluralize }}</span>
+          </div>
+          <div class="row g-3">
+            {% for photo in patrol.history_photos %}
+            <div class="col-6 col-lg-4">
+              <figure class="patrol-history-photo">
+                <img src="{{ photo.image.url }}" alt="{% if photo.caption %}{{ photo.caption }}{% else %}{{ patrol.name }} patrol memory{% endif %}">
+                {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+              </figure>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </article>
+      {% empty %}
+      <div class="patrol-history-empty">
+        <i class="fas fa-book-open" aria-hidden="true"></i>
+        <h3>The patrol archive is being gathered</h3>
+        <p>Patrol histories, logos, achievements and photographs will appear here as they are added by the crew.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+{% endblock %}
+
+
+ion>
+</main>
+{% endblock %}

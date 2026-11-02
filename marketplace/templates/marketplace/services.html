@@ -1,0 +1,285 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Services{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="{% static 'marketplace/css/marketplace.css' %}" />
+{% endblock %}
+{% block content %}
+<div class="marketplace-content">
+
+
+
+
+<!-- =========================================================
+     SERVICES HERO
+========================================================= -->
+<section
+    class="marketplace-hero services-hero market-inline-services-2"
+    
+>
+
+    <div class="marketplace-hero-overlay"></div>
+
+    <div class="container">
+
+        <div class="marketplace-hero-content">
+
+            <div class="marketplace-hero-text">
+
+                <span class="marketplace-label">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Villakazi Marketplace
+                </span>
+
+                <h1>
+                    Our Services
+                </h1>
+
+                <p>
+                    Professional creative, media, printing and event
+                    support services designed to meet your needs.
+                </p>
+
+                <p>
+                    Work with Villakazi through service, creativity
+                    and enterprise while supporting our scouting
+                    activities and community initiatives.
+                </p>
+
+                <a
+                    href="#services"
+                    class="btn marketplace-btn"
+                >
+                    Explore Services
+                    <i class="fa-solid fa-arrow-down"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICE CATEGORY NAVIGATION
+========================================================= -->
+<section class="marketplace-categories">
+
+    <div class="container">
+
+        <div class="category-wrapper">
+            {% for service in services %}
+            <a href="#service-{{ service.pk }}" class="category">
+                <span>{{ service.name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES SECTION -->
+<section class="marketplace-section services-section" id="services">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <span class="section-label">WHAT WE OFFER</span>
+                <h2>Professional Services</h2>
+                <p>Our services provide practical creative and operational support while creating opportunities to strengthen Villakazi's service and enterprise activities.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-lg-6 col-md-6" id="service-{{ service.pk }}">
+                <article class="service-card service-card-large">
+                    <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="service-content">
+                        {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">{% endif %}
+                        <span class="section-label">{{ service.get_category_display }}</span>
+                        <h3>{{ service.name }}</h3>
+                        <p>{{ service.description|linebreaksbr }}</p>
+                        <a href="{% url 'contact' %}" class="service-button">Request Service <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <h3 class="h4">Services coming soon</h3>
+                <p class="text-muted mb-0">Our services will appear here once they are added.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     SERVICE PROCESS
+========================================================= -->
+<section class="marketplace-section service-process">
+
+    <div class="container">
+
+        <div class="section-header text-center">
+
+            <div class="w-100">
+
+                <span class="section-label">
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    Simple Service Process
+                </h2>
+
+                <p>
+                    Tell us what you need and we will work with
+                    you to determine the appropriate service,
+                    requirements and quotation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        01
+                    </div>
+
+                    <i class="fa-solid fa-message"></i>
+
+                    <h3>
+                        Tell Us What You Need
+                    </h3>
+
+                    <p>
+                        Share the service or project you would
+                        like us to support.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        02
+                    </div>
+
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+
+                    <h3>
+                        Receive a Quote
+                    </h3>
+
+                    <p>
+                        We review your request and provide the
+                        relevant requirements and quotation.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-4 col-md-4">
+
+                <div class="process-card">
+
+                    <div class="process-number">
+                        03
+                    </div>
+
+                    <i class="fa-solid fa-circle-check"></i>
+
+                    <h3>
+                        We Deliver
+                    </h3>
+
+                    <p>
+                        Once confirmed, we proceed with the
+                        agreed service or project.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     SERVICE CTA
+========================================================= -->
+<section
+    class="marketplace-banner market-inline-services-1"
+    
+>
+
+    <div class="marketplace-banner-overlay"></div>
+
+    <div class="container">
+
+        <div class="marketplace-banner-content">
+
+            <span class="section-label">
+                WORK WITH US
+            </span>
+
+            <h2>
+                Need a Service?
+            </h2>
+
+            <p>
+                Tell us what you need and let's discuss how
+                Villakazi can support your project.
+            </p>
+
+            <a
+                href="{% url 'contact' %}"
+                class="btn marketplace-btn"
+            >
+                <i class="fa-solid fa-paper-plane"></i>
+                Request a Service
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+
+
+
+<!-- Marketplace JavaScript -->
+<script src="{% static 'marketplace/js/marketplace.js' %}"></script>
+</div>
+{% endblock %}
+
+
+ endblock %}

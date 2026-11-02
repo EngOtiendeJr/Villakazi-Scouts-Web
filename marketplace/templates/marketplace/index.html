@@ -1,0 +1,313 @@
+{% extends "index.html" %}
+{% load static %}
+{% block title %}Marketplace{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+<link rel="stylesheet" href="{% static 'marketplace/css/marketplace.css' %}" />
+{% endblock %}
+{% block content %}
+<div class="marketplace-content">
+
+
+
+
+<!-- =========================================================
+     MARKETPLACE HERO
+========================================================= -->
+
+<section class="marketplace-hero">
+
+<img
+    src="{% static 'marketplace/images/marketplace-cover.jpeg' %}"
+    alt="Villakazi Marketplace"
+    class="marketplace-cover" >
+
+<div class="marketplace-hero-overlay"></div>
+
+<div class="container-fluid">
+
+    <div class="marketplace-hero-content">
+
+        <div class="marketplace-hero-text">
+
+            <div class="marketplace-label">
+
+                <i class="fa-solid fa-store"></i>
+
+                Villakazi Marketplace
+
+            </div>
+
+            <h2 class="marketplace-hero-title">
+                Explore Our
+                <span>Products &amp; Services</span>
+            </h2>
+             <p>
+                    Explore Villakazi products designed to support
+                    scouting, outdoor activities, learning and everyday use.
+                    Every purchase contributes to the continued growth
+                    and activities of Villakazi Rover Crew.
+                </p>
+
+            <p class="marketplace-impact-text">
+
+                <i class="fas fa-heart text-primary me-2"></i>
+
+                Every purchase from the Villakazi Marketplace directly
+                supports the growth and sustainability of Villakazi Rover
+                Crew by contributing to Scout activities, community
+                service initiatives, training, equipment, and essential
+                Crew programs.
+
+                Shop with purpose, support service, and contribute to progress.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{% url 'marketplace_products' %}"
+                   class="hero-btn hero-btn-primary">
+
+                    Shop Now
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <a href="{% url 'marketplace_services' %}"
+                   class="hero-btn hero-btn-outline">
+
+                    Explore Services
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- =========================================================
+     CATEGORIES
+========================================================= -->
+
+<section class="marketplace-categories">
+    <div class="container-fluid">
+        <div class="category-wrapper">
+            {% for value, label in product_categories %}
+            <a href="{% url 'marketplace_category' value %}" class="category">
+                {% if value == 'scout-merchandise' %}<i class="fa-solid fa-shirt"></i>
+                {% elif value == 'outdoor' %}<i class="fa-solid fa-campground"></i>
+                {% elif value == 'stationery' %}<i class="fa-solid fa-book"></i>
+                {% elif value == 'accessories' %}<i class="fa-solid fa-compass"></i>
+                {% elif value == 'printing' %}<i class="fa-solid fa-print"></i>
+                {% else %}<i class="fa-solid fa-vest"></i>{% endif %}
+                {{ label }}
+            </a>
+            {% endfor %}
+            <a href="{% url 'marketplace_services' %}#services" class="category">
+                <i class="fa-solid fa-briefcase"></i> Services
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="marketplace-section">
+    <div class="container-fluid">
+        <div class="section-header">
+            <div>
+                <span class="section-label">Shop With Us</span>
+                <h2>Featured Products</h2>
+                <p>Explore selected products from the Villakazi Marketplace.</p>
+            </div>
+            <a href="{% url 'marketplace_products' %}" class="view-all">View All Products <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for product in featured_products %}
+            <div class="col-xl-3 col-lg-4 col-md-6">
+                <article class="product-card" id="home-product-{{ product.pk }}">
+                    <div class="product-image">
+                        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% endif %}
+                        <span class="product-badge">Featured</span>
+                        <div class="product-overlay"><a href="{% url 'marketplace_products' %}" class="view-product"><i class="fa-regular fa-eye"></i> View Product</a></div>
+                    </div>
+                    <div class="product-content">
+                        <span class="product-category">{{ product.get_category_display }}</span>
+                        <h3 class="product-name">{{ product.name }}</h3>
+                        {% if product.description %}<p>{{ product.description|truncatewords:16 }}</p>{% endif %}
+                        <div class="product-footer">
+                            <span class="product-price">KSh {{ product.price|floatformat:0 }}</span>
+                            <button class="cart-button add-to-cart" type="button" data-id="{{ product.pk }}" data-name="{{ product.name }}" data-price="{{ product.price }}" data-image="{{ product.image.url }}" aria-label="Add {{ product.name }} to cart"><i class="fa-solid fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="text-muted mb-0">Featured products will appear here soon.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED COLLECTIONS -->
+<section class="marketplace-section pt-0">
+    <div class="container-fluid">
+        <div class="section-header">
+            <div>
+                <span class="section-label">Featured Collections</span>
+                <h2>Explore More</h2>
+                <p>Discover our products and professional offerings.</p>
+            </div>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <article class="horizontal-card">
+                    <div class="horizontal-image">
+                        {% if collection_product and collection_product.image %}
+                        <img src="{{ collection_product.image.url }}" alt="{{ collection_product.name }}">
+                        {% else %}
+                        <img src="{% static 'marketplace/images/marketplace-cover.jpeg' %}" alt="Villakazi Marketplace">
+                        {% endif %}
+                    </div>
+                    <div class="horizontal-content">
+                        <div class="horizontal-label">Scout Collection</div>
+                        <h3>{% if collection_product %}{{ collection_product.name }}{% else %}Villakazi Scout Merchandise{% endif %}</h3>
+                        <p>{% if collection_product and collection_product.description %}{{ collection_product.description|truncatewords:22 }}{% else %}Explore quality merchandise created for Scouts, Rovers and supporters of Villakazi Rover Crew.{% endif %}</p>
+                        <div class="horizontal-footer">
+                            <div class="horizontal-price">{% if collection_product %}KSh {{ collection_product.price|floatformat:0 }}{% else %}Shop products{% endif %}</div>
+                            <a href="{% url 'marketplace_products' %}" class="horizontal-button">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            <div class="col-lg-6">
+                <article class="horizontal-card">
+                    <div class="horizontal-image">
+                        {% if collection_service and collection_service.image %}
+                        <img src="{{ collection_service.image.url }}" alt="{{ collection_service.name }}">
+                        {% else %}
+                        <img src="{% static 'marketplace/images/mkt-banner.jpeg' %}" alt="Villakazi marketplace services">
+                        {% endif %}
+                    </div>
+                    <div class="horizontal-content">
+                        <div class="horizontal-label">Professional Services</div>
+                        <h3>{% if collection_service %}{{ collection_service.name }}{% else %}Creative &amp; Media Services{% endif %}</h3>
+                        <p>{% if collection_service %}{{ collection_service.description|truncatewords:22 }}{% else %}Professional printing, photography, documentation, design and event support for individuals and organizations.{% endif %}</p>
+                        <div class="horizontal-footer">
+                            <div class="horizontal-price">Request a Quote</div>
+                            <a href="{% url 'marketplace_services' %}" class="horizontal-button">View Services <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="marketplace-section services-section">
+    <div class="container-fluid">
+        <div class="section-header">
+            <div>
+                <span class="section-label">What We Offer</span>
+                <h2>Our Services</h2>
+                <p>Practical and professional services available through Villakazi Rover Crew.</p>
+            </div>
+            <a href="{% url 'marketplace_services' %}" class="view-all">View All Services <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for service in featured_services %}
+            <div class="col-lg-3 col-md-6">
+                <article class="service-card marketplace-service-card">
+                    {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.name }}" class="service-image">{% endif %}
+                    <div class="service-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3 class="h4">{{ service.name }}</h3>
+                    <p>{{ service.description|truncatewords:24 }}</p>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="text-muted mb-0">Marketplace services will appear here soon.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- =========================================================
+     MARKETPLACE BANNER
+========================================================= -->
+
+<section class="marketplace-section">
+
+<div class="container-fluid">
+
+    <div class="marketplace-banner">
+
+        <img
+            src="{% static 'marketplace/images/mkt-banner.jpeg' %}"
+            alt="Villakazi Marketplace"
+            class="marketplace-banner-image">
+
+        <div class="marketplace-banner-overlay"></div>
+
+        <div class="marketplace-banner-content">
+
+            <span class="section-label">
+                Villakazi Marketplace
+            </span>
+
+            <h2>
+                Supporting Scouting Through Service &amp; Enterprise
+            </h2>
+
+            <p>
+                Every product and service contributes to strengthening
+                our activities, development, documentation and
+                service initiatives.
+            </p>
+
+            <a href="{% url 'marketplace_products' %}"
+               class="marketplace-btn">
+
+                Explore Marketplace
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+
+
+<script src="{% static 'marketplace/js/marketplace.js' %}"></script>
+</div>
+{% endblock %}
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="{% static 'marketplace/js/marketplace.js' %}"></script>
+</div>
+{% endblock %}

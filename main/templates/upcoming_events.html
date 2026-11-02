@@ -1,0 +1,53 @@
+{% extends "index.html" %}
+{% block title %} Upcoming Events {% endblock %}
+{% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/upcoming_events.css' %}" rel="stylesheet" />
+{% endblock %}
+
+
+{% block content %}
+<!-- Upcoming Events Start -->
+<div class="container-fluid py-6">
+    <div class="container">
+        <div class="text-center mx-auto mb-5 wow fadeInUp vk-inline-upcoming_events-1" data-wow-delay="0.1s" >
+            <h6 class="text-primary text-uppercase mb-2">What We Do</h6>
+            <h1 class="display-6 mb-4">Upcoming Events</h1>
+        </div>
+        <p class="text-center mb-5">
+            Join us for upcoming camping trips, community service projects, training sessions and crew activities.
+        </p>
+        {% if events %}
+        <div class="row g-4">
+            {% for event in events %}
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                <article class="courses-item d-flex flex-column bg-light overflow-hidden h-100">
+                    {% if event.image %}
+                    <img class="img-fluid w-100 upcoming-event-image" src="{{ event.image.url }}" alt="{{ event.title }}">
+                    {% endif %}
+                    <div class="text-center p-4">
+                        <h2 class="h5 mb-3">{{ event.title }}</h2>
+                        <p>{{ event.description|truncatewords:24 }}</p>
+                        <p class="mb-0 small">
+                            <i class="fas fa-calendar-alt text-primary me-2" aria-hidden="true"></i>
+                            <time datetime="{{ event.date|date:'Y-m-d' }}">{{ event.date|date:"M j, Y" }}{% if event.end_date %} – {{ event.end_date|date:"M j, Y" }}{% endif %}</time>
+                            {% if event.location %}<br><i class="fas fa-map-marker-alt text-primary me-2 mt-2" aria-hidden="true"></i>{{ event.location }}{% endif %}
+                        </p>
+                    </div>
+                    <div class="mt-auto px-4 pb-4 text-center">
+                        <a class="btn btn-outline-primary border-2" href="{% url 'event_gallery' event.id %}" aria-label="View details for {{ event.title }}">View event details <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i></a>
+                    </div>
+                </article>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5" role="status">
+            <h2 class="h4">No upcoming events yet</h2>
+            <p class="text-muted mb-0">Please check back soon for the next crew activity.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+<!-- Upcoming Events End -->
+{% endblock %}

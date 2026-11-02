@@ -1,0 +1,406 @@
+{% extends "index.html" %} {% block title %} Contact {% endblock %} {% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/contact.css' %}" rel="stylesheet" />
+{% endblock %} {% block content %}
+<!-- Contact Start -->
+<div class="container-fluid py-6">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="contact-inline-001 text-center mx-auto mb-5 wow fadeInUp"
+             data-wow-delay="0.1s">
+
+            <h6 class="contact-inline-002">
+                Contact Us
+            </h6>
+
+            <h2 class="contact-inline-003">
+                Get In Touch
+            </h2>
+
+            <p class="contact-inline-004">
+                We'd love to hear from you. Reach out to Villakazi Rover
+                Crew for enquiries, collaboration, participation,
+                community initiatives, or general information.
+            </p>
+
+        </div>
+
+
+        <!-- Contact Information -->
+        <div class="row g-4">
+
+            <!-- Location -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp"
+                 data-wow-delay="0.1s">
+
+                <a href="https://maps.app.goo.gl/fMU3tEpea5Mi7wxMA"
+                   target="_Kasarani Scout Office"
+                   rel="noopener noreferrer" class="contact-inline-005">
+
+                    <div class="contact-inline-006">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+
+                    <h4 class="contact-inline-007">
+                        Our Location
+                    </h4>
+
+                    <p class="contact-inline-008">
+                        Kasarani Chief Camp (Kwa D.O), Off Kasarani–Mwiki
+                        Road, Nairobi, Kenya.
+                    </p>
+
+                    <span class="contact-inline-009">
+                        View Location
+                        <i class="contact-inline-010 fas fa-arrow-right"></i>
+                    </span>
+
+                </a>
+            </div>
+
+
+            <!-- Phone -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp"
+                 data-wow-delay="0.2s">
+
+                <div class="contact-inline-011">
+
+                    <div class="contact-inline-012">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+
+                    <h4 class="contact-inline-013">
+                        Phone
+                    </h4>
+
+                    <p class="contact-inline-014">
+                        <a href="tel:+2547xxxxxxxxx" class="contact-inline-015">
+                            +254 7xxxxxxxx
+                        </a>
+                    </p>
+
+                    <small class="contact-inline-016">
+                        Call us for enquiries
+                    </small>
+
+                </div>
+            </div>
+
+
+            <!-- Email -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp"
+                 data-wow-delay="0.3s">
+
+                <div class="contact-inline-017">
+
+                    <div class="contact-inline-018">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+
+                    <h4 class="contact-inline-019">
+                        Email
+                    </h4>
+
+                    <p class="contact-inline-020">
+                        <a href="mailto:hello@villakaziscouts.org" class="contact-inline-021">
+                            hello@villakaziscouts.org
+                        </a>
+                    </p>
+
+                    <small class="contact-inline-022">
+                        Send us an email
+                    </small>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Contact End -->
+<!-- Contact Communication Section Start -->
+<div class="container-fluid py-6">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <!-- ==================== SEND US A MESSAGE ==================== -->
+            <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.1s">
+
+                <div class="contact-inline-023">
+
+                    <!-- Heading -->
+                    <div class="contact-inline-024">
+
+                        <h6 class="contact-inline-025">
+                            Send Us a Message
+                        </h6>
+
+                        <h2 class="contact-inline-026">
+                            We'd Love to Hear From You
+                        </h2>
+
+                        <p class="contact-inline-027">
+                            Have a question, suggestion, partnership idea,
+                            or general enquiry? Fill in the form below and
+                            send us a message.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Contact Form -->
+                    <form method="post" action="">
+
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+
+                            <!-- Full Name -->
+                            <div class="col-md-6">
+
+                                <label for="full_name" class="contact-inline-028">
+                                    Full Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="full_name"
+                                    name="full_name"
+                                    placeholder="Enter your full name"
+                                    required class="contact-inline-029"
+                                >
+
+                            </div>
+
+
+                            <!-- Email -->
+                            <div class="col-md-6">
+
+                                <label for="email" class="contact-inline-030">
+                                    Email Address
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="Enter your email address"
+                                    required class="contact-inline-031"
+                                >
+
+                            </div>
+
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6">
+
+                                <label for="phone" class="contact-inline-032">
+                                    Phone Number
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="Enter your phone number" class="contact-inline-033"
+                                >
+
+                            </div>
+
+
+                            <!-- Subject -->
+                            <div class="col-md-6">
+
+                                <label for="subject" class="contact-inline-034">
+                                    Subject
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="subject"
+                                    name="subject"
+                                    placeholder="Enter your subject"
+                                    required class="contact-inline-035"
+                                >
+
+                            </div>
+
+
+                            <!-- Message -->
+                            <div class="col-12">
+
+                                <label for="message" class="contact-inline-036">
+                                    Message
+                                </label>
+
+                                <textarea
+                                    id="message"
+                                    name="message"
+                                    rows="6"
+                                    placeholder="Write your message here..."
+                                    required class="contact-inline-037"
+                                ></textarea>
+
+                            </div>
+
+
+                            <!-- Submit Button -->
+                            <div class="col-12">
+
+                                <button
+                                    type="submit" class="contact-inline-038"
+                                >
+                                    Send Message
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- ==================== CONNECT WITH US ==================== -->
+            <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+
+                <div class="contact-inline-039">
+
+                    <!-- Heading -->
+                    <div class="contact-inline-040">
+
+                        <h6 class="contact-inline-041">
+                            Connect With Us
+                        </h6>
+
+                        <h3 class="contact-inline-042">
+                            Stay Connected
+                        </h3>
+
+                        <p class="contact-inline-043">
+                            Follow Villakazi Rover Crew on our social
+                            platforms for updates, activities, events,
+                            opportunities, and community initiatives.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/villakaziscouts"
+                       target="_blank"
+                       rel="noopener noreferrer" class="contact-inline-044">
+
+                        <div class="contact-inline-045">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+
+                        <div class="contact-inline-046">
+                            Facebook
+                        </div>
+
+                    </a>
+
+
+                    <!-- Instagram -->
+                    <a href="https://www.instagram.com/villakazi_rover_scout?utm_source=ig_web_button_share_sheet&rpxt=ZDNlZDc0MzIxNw=="
+                       target="Villakazi Rover Scouts Instagram"
+                       rel="noopener noreferrer" class="contact-inline-047">
+
+                        <div class="contact-inline-048">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+
+                        <div class="contact-inline-049">
+                            Instagram
+                        </div>
+
+                    </a>
+
+
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@villakaziscouts?is_from_webapp=1&sender_device=pc"
+                       target="Villakazi Rover Scouts TikTok"
+                       rel="noopener noreferrer" class="contact-inline-050">
+
+                        <div class="contact-inline-051">
+                            <i class="fab fa-tiktok"></i>
+                        </div>
+
+                        <div class="contact-inline-052">
+                            TikTok
+                        </div>
+
+                    </a>
+
+
+                    <!-- WhatsApp -->
+                    <a href="#"
+                       target="_blank"
+                       rel="noopener noreferrer" class="contact-inline-053">
+
+                        <div class="contact-inline-054">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+
+                        <div class="contact-inline-055">
+                            WhatsApp
+                        </div>
+
+                    </a>
+
+
+                    <!-- YouTube -->
+                    <a href="#"
+                       target="_blank"
+                       rel="noopener noreferrer" class="contact-inline-056">
+
+                        <div class="contact-inline-057">
+                            <i class="fab fa-youtube"></i>
+                        </div>
+
+                        <div class="contact-inline-058">
+                            YouTube
+                        </div>
+
+                    </a>
+
+
+                    <!-- ==================== RESPONSE NOTICE ==================== -->
+                    <div class="contact-inline-059">
+
+                        <div class="contact-inline-060">
+
+                            <i class="contact-inline-061 fas fa-comments">
+                            </i>
+
+                            <strong class="contact-inline-062">
+                                We'd love to hear from you.
+                            </strong>
+
+                        </div>
+
+                        <p class="contact-inline-063">
+                            Our team will respond to your enquiry as soon
+                            as possible.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+<!-- Contact Communication Section End -->
+{% endblock %}

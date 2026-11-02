@@ -1,0 +1,193 @@
+{% extends "index.html" %}
+{% block title %} Past Events {% endblock %}
+{% load static %}
+{% block extra_css %}
+<link href="{% static 'css/pages/past_events.css' %}" rel="stylesheet" />
+{% endblock %}
+
+
+{% block content %}
+<!-- Past Events Start -->
+<div class="container-fluid py-6">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div
+            class="text-center mx-auto mb-5 wow fadeInUp vk-inline-past_events-21"
+            data-wow-delay="0.1s"
+            
+        >
+            <h6
+                class="text-primary text-uppercase mb-2 vk-inline-past_events-20"
+                
+            >
+                Our Events
+            </h6>
+
+            <h1
+                class="display-6 mb-3 vk-inline-past_events-19"
+                
+            >
+                Past Events
+            </h1>
+
+            <p
+                class="mb-0 vk-inline-past_events-18"
+                
+            >
+                Explore some of the memorable events and experiences
+                that have shaped the journey of Villakazi Rover Crew.
+            </p>
+        </div>
+
+
+        <!-- Past Events Grid -->
+        <div class="row g-4">
+
+            {% for event in events %}
+
+            <!-- Event Card -->
+            <div
+                class="col-lg-4 col-md-6 wow fadeInUp"
+                data-wow-delay="0.1s"
+            >
+                <div
+                    
+                 class="vk-inline-past_events-17">
+
+                    <!-- Event Image -->
+                    {% if event.image %}
+
+                    <div
+                        
+                     class="vk-inline-past_events-16">
+                        <img
+                            src="{{ event.image.url }}"
+                            alt="{{ event.title }}"
+                            
+                         class="vk-inline-past_events-15">
+                    </div>
+
+                    {% else %}
+
+                    <div
+                        
+                     class="vk-inline-past_events-14">
+                        <i
+                            class="fas fa-calendar-alt vk-inline-past_events-13"
+                            
+                        ></i>
+                    </div>
+
+                    {% endif %}
+
+
+                    <!-- Event Content -->
+                    <div
+                        
+                     class="vk-inline-past_events-12">
+
+                        <!-- Date -->
+                        <div
+                            
+                         class="vk-inline-past_events-11">
+                            <i class="fas fa-calendar-alt"></i>
+
+                            {% if event.date %}
+                                {{ event.date|date:"F Y" }}{% if event.end_date %} – {{ event.end_date|date:"F Y" }}{% endif %}
+                            {% endif %}
+                        </div>
+
+
+                        <!-- Title -->
+                        <h4
+                            
+                         class="vk-inline-past_events-10">
+                            {{ event.title }}
+                        </h4>
+
+
+                        <!-- Location -->
+                        {% if event.location %}
+
+                        <div
+                            
+                         class="vk-inline-past_events-9">
+                            <i
+                                class="fas fa-map-marker-alt vk-inline-past_events-8"
+                                
+                            ></i>
+
+                            {{ event.location }}
+                        </div>
+
+                        {% endif %}
+
+
+                        <!-- Description -->
+                        <p
+                            
+                         class="vk-inline-past_events-7">
+                            {{ event.description|truncatewords:28 }}
+                        </p>
+
+
+                        <!-- Read More -->
+                        <div  class="vk-inline-past_events-6">
+
+                            <a
+                                href="{% url 'event_gallery' event.id %}"
+                                class="btn btn-outline-primary border-2 vk-inline-past_events-5"
+                                
+                            >
+                                View event details
+                                <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            {% empty %}
+
+            <!-- Empty State -->
+            <div class="col-12">
+
+                <div
+                    
+                 class="vk-inline-past_events-4">
+
+                    <div
+                        
+                     class="vk-inline-past_events-3">
+                        <i class="fas fa-calendar-times"></i>
+                    </div>
+
+                    <h3
+                        
+                     class="vk-inline-past_events-2">
+                        No Past Events Available
+                    </h3>
+
+                    <p
+                        
+                     class="vk-inline-past_events-1">
+                        Past events and activities will appear here
+                        once they have been added.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+<!-- Past Events End -->
+{% endblock %}
